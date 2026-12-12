@@ -49,14 +49,16 @@ const currentYear = new Date().getFullYear();
       <span>
         {
           lang === "es"
-            ? "Paisaje según el pronóstico de"
-            : "Landscape based on forecasts by"
+            ? "Paisaje según el pronóstico de "
+            : "Landscape based on forecasts by "
         }
         <a
           href="https://api.met.no/weatherapi/locationforecast/2.0/documentation"
           >MET Norway</a
         >
-        · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        {" · "}<a href="https://creativecommons.org/licenses/by/4.0/"
+          >CC BY 4.0</a
+        >
       </span>
       <button type="button" hidden data-auto>
         {lang === "es" ? "Volver al modo automático" : "Restore automatic mode"}

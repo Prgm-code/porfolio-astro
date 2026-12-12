@@ -676,12 +676,16 @@ const alternates = alternateUrls(Astro.url.pathname);
   let manualWeather: Weather | undefined;
   let autoTheme: Theme = "light";
   let autoWeather: Weather = "clear";
-  try {
-    const theme = sessionStorage.getItem("prgm:theme");
-    const weather = sessionStorage.getItem("prgm:weather");
-    if (theme === "light" || theme === "dark") manualTheme = theme;
-    if (weather === "rain" || weather === "clear") manualWeather = weather;
-  } catch {}
+
+  function readPreferences() {
+    try {
+      const theme = sessionStorage.getItem("prgm:theme");
+      const weather = sessionStorage.getItem("prgm:weather");
+      manualTheme = theme === "light" || theme === "dark" ? theme : undefined;
+      manualWeather =
+        weather === "rain" || weather === "clear" ? weather : undefined;
+    } catch {}
+  }
 
   function renderScene() {
     const theme = manualTheme ?? autoTheme;
@@ -730,6 +734,13 @@ const alternates = alternateUrls(Astro.url.pathname);
     renderScene();
   });
 
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    readPreferences();
+    renderScene();
+  });
+
+  readPreferences();
   watchConditions((theme, weather) => {
     autoTheme = theme;
     autoWeather = weather;

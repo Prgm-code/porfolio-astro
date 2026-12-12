@@ -132,6 +132,9 @@ test("Puerto Montt controls the light and rain independently of the visitor", as
   const root = page.locator("html");
   const weather = page.getByRole("button", { name: "Lluvia", exact: true });
   const theme = page.locator("[data-theme-toggle]");
+  await expect(page.locator(".conditions span")).toHaveText(
+    "Paisaje según el pronóstico de MET Norway · CC BY 4.0",
+  );
   await expect(root).toHaveAttribute("data-theme", "light");
   await expect(weather).toHaveAttribute("aria-pressed", "true");
   await expect(weather).toHaveText("");
@@ -148,12 +151,50 @@ test("Puerto Montt controls the light and rain independently of the visitor", as
   await page.locator(".lang-link").click();
   await expect(page).toHaveURL("/en/");
   await page.goto("/en/proyectos/chronus/");
+  await expect(page.locator(".conditions span")).toHaveText(
+    "Landscape based on forecasts by MET Norway · CC BY 4.0",
+  );
   await expect(root).toHaveAttribute("data-theme", "dark");
   await expect(root).toHaveAttribute("data-weather", "clear");
   await page.getByRole("button", { name: "Restore automatic mode" }).click();
   await expect(root).toHaveAttribute("data-weather", "rain");
   await expect(root).toHaveAttribute("data-theme", "light");
   expect(calls).toBe(1);
+});
+
+test("restored pages respect changes and resets made elsewhere in the tab", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2026-06-21T16:12:00Z"));
+  await page.goto("/");
+  const restore = () =>
+    page.evaluate(() =>
+      window.dispatchEvent(
+        new PageTransitionEvent("pageshow", { persisted: true }),
+      ),
+    );
+  await page.evaluate(() => {
+    sessionStorage.setItem("prgm:theme", "dark");
+    sessionStorage.setItem("prgm:weather", "rain");
+  });
+  await restore();
+  await expect(page.locator("[data-theme-toggle]")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator("[data-weather-toggle]")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator("[data-auto]")).toBeVisible();
+  await page.evaluate(() => {
+    sessionStorage.removeItem("prgm:theme");
+    sessionStorage.removeItem("prgm:weather");
+  });
+  await restore();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-weather", "clear");
+  await expect(page.locator("[data-auto]")).toBeHidden();
 });
 
 test("a failed forecast does not disable solar time or manual choices", async ({
