@@ -62,8 +62,9 @@ const hostname = (url: string) => new URL(url).hostname.replace(/^www\./, "");
                   </div>
                 )}
 
-                <p class="entry__index" aria-hidden="true">
-                  {pad(index + 1)}
+                <p class="entry__index">
+                  <span aria-hidden="true">{pad(index + 1)}</span>
+                  {project.recent && ` · ${ui.projects.recent}`}
                 </p>
                 <h3 class="entry__title">{project.title}</h3>
                 <p class="entry__label">{project.shortLabel}</p>

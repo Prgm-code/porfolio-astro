@@ -42,6 +42,7 @@ export const es = {
         "APIs REST",
         "Prisma",
         "Convex",
+        "Lunora",
         "Supabase",
         "Strapi",
         "PostgreSQL",
@@ -99,6 +100,34 @@ export const es = {
   ] satisfies readonly StackGroup[],
 
   projects: {
+    nimbo: {
+      title: "Nimbo.email",
+      description:
+        "Correo por invitación con dirección @nimbo.email. Puedes leer por conversación o por mensaje y programar tus respuestas.",
+      shortLabel: "Correo electrónico",
+      overview:
+        "Desarrollé un servicio de correo que permite crear una dirección propia, recibir mensajes y responder desde la misma bandeja. Cada buzón mantiene su estado por separado y sincroniza los cambios entre dispositivos.",
+      highlights: [
+        "Vista por mensaje o por conversación, con un panel de lectura que se puede ocultar.",
+        "Etiquetas, búsqueda y filtros para organizar el correo y posponer lo que puede esperar.",
+        "Editor con borradores automáticos, firmas, archivos adjuntos y envío programado.",
+        "Acceso con claves de paso y opción de activar un segundo factor.",
+      ],
+    },
+    cuadernos: {
+      title: "Cuadernos",
+      description:
+        "Pizarras de Excalidraw organizadas en cuadernos por proyecto. Varias personas pueden dibujar a la vez y volver a una versión anterior.",
+      shortLabel: "Pizarras colaborativas",
+      overview:
+        "Creé Cuadernos para mantener juntos los bocetos de un proyecto. Cada página es una pizarra que el equipo puede editar en tiempo real, con su propio historial y un enlace para compartirla.",
+      highlights: [
+        "Biblioteca de proyectos con cuadernos, páginas y miniaturas.",
+        "Dibujo compartido con cursores en vivo y sincronización de los cambios pendientes al recuperar la conexión.",
+        "Imágenes y archivos adjuntos junto a los bocetos.",
+        "Historial de versiones y permisos de lectura o edición.",
+      ],
+    },
     "tiro-score": {
       title: "Tiro Score",
       description:
@@ -202,20 +231,13 @@ export const es = {
       ],
     },
     "vlm360-v2": {
-      title: "Vlm360 v2",
+      title: "VLM360 v2",
       description:
-        "Plataforma de reportes para inspecciones submarinas con sónar: mapas con capas GIS, mosaicos de sónar, hallazgos con fotos y videos, y bitácoras de terreno.",
-      shortLabel: "Inspección submarina",
+        "Rediseño y desarrollo de la segunda versión de la aplicación web.",
+      shortLabel: "Proyecto privado",
       overview:
-        "VLM escanea el fondo marino de centros de cultivo con sónar y recupera los objetos que encuentra. La v2, reescrita desde cero, convierte cada inspección en un informe sobre un mapa: capas de jaulas y estaciones, el mosaico de sónar georreferenciado, cada hallazgo con su evidencia y los videos de las pasadas. Las cuadrillas registran su avance en terreno y cada cliente ve solo lo publicado para sus centros.",
-      highlights: [
-        "Constructor de informes sobre MapLibre: capas de jaulas, estaciones, hallazgos y registros multimedia, con mapas base satelital, claro y oscuro.",
-        "Importación de KML, KMZ y shapefiles: un worker en Python con GDAL y Tippecanoe los convierte en PMTiles.",
-        "Mosaico de sónar posicionado con archivos TFW, con ajuste de opacidad, rotación, escala o GPS de terreno, y exportación del compuesto.",
-        "Registros V4LOG de sonares Tritech reconstruidos como barridos polares y codificados a MP4 con FFmpeg.",
-        "Hallazgos con galería de evidencia, y registros con fotos y videos de hasta 4 GB convertidos en el servidor.",
-        "Bitácoras de terreno que funcionan sin conexión, flujo de aprobación y reporte diario en PDF.",
-      ],
+        "Rediseño y desarrollo de la segunda versión de la aplicación web. Por confidencialidad, las pantallas y los detalles técnicos se mantienen en privado.",
+      highlights: [],
     },
     index0: {
       title: "Index0.cc",
@@ -232,19 +254,13 @@ export const es = {
       ],
     },
     vlm360: {
-      title: "Vlm360 v1",
+      title: "VLM360 v1",
       description:
-        "Primera versión de la plataforma de VLM: reportes de inspecciones submarinas por empresa, objetos ubicados sobre la imagen de cada centro, archivos para el cliente y bitácoras de terreno.",
-      shortLabel: "Inspección submarina",
+        "Desarrollo de la primera versión de una aplicación web para uso interno.",
+      shortLabel: "Proyecto privado",
       overview:
-        "VLM escanea el fondo marino de centros de cultivo con sónar y recupera los objetos que encuentra. La v1 reemplazó planillas y correos por una aplicación web: el equipo arma cada reporte con sus nodos y objetos, carga los archivos de la inspección y cada empresa cliente entra a ver solo lo suyo.",
-      highlights: [
-        "Reportes por empresa organizados en nodos, con objetos ubicados sobre la imagen georreferenciada del centro.",
-        "Importación de objetos y coordenadas desde Excel.",
-        "Explorador de archivos por reporte sobre S3, con carpetas para el cliente.",
-        "Bitácora de terreno y libro de petróleo con horómetros, recepciones y consumo.",
-        "Usuarios por invitación con Clerk, aprobación de cuentas y permisos por rol y empresa.",
-      ],
+        "Desarrollo de la primera versión de una aplicación web para uso interno. Por confidencialidad, las pantallas y los detalles técnicos se mantienen en privado.",
+      highlights: [],
     },
     reactivespa: {
       title: "ReactiveSpa.cl",

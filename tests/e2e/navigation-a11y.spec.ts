@@ -103,7 +103,7 @@ test("stack items link to the filtered project archive", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/proyectos\/\?stack=convex$/);
   await expect(page.locator("[data-archive-item]:not([hidden])")).toHaveCount(
-    6,
+    5,
   );
 });
 

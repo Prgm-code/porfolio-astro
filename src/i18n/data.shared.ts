@@ -34,13 +34,12 @@ import ConvexIcon from "../icons/ConvexIcon.svg?raw";
 import ToolIcon from "../icons/ToolIcon.svg?raw";
 
 // Imágenes de proyectos
-import Vlm360Portada from "../assets/images/vlm360/vlm360-portada.webp";
-import Vlm360Contenido from "../assets/images/vlm360/vlm360-Contenido.webp";
-import vlm360Mapa from "../assets/images/vlm360/vlm360v2_mapa.webp";
-import vlm360Mosaico from "../assets/images/vlm360/vlm360v2_mosaico.webp";
-import vlm360Media from "../assets/images/vlm360/vlm360v2_media.webp";
-import vlm360Hallazgos from "../assets/images/vlm360/vlm360v2_hallazgos.webp";
-import vlm360SonarVideo from "../assets/images/vlm360/vlm360v2_sonar-video.webp";
+import nimboInbox from "../assets/images/nimbo/bandeja.webp";
+import nimboCompose from "../assets/images/nimbo/redaccion.webp";
+import nimboHome from "../assets/images/nimbo/inicio.webp";
+import cuadernosRoute from "../assets/images/cuadernos/ruta.webp";
+import cuadernosList from "../assets/images/cuadernos/preparativos.webp";
+import cuadernosHome from "../assets/images/cuadernos/inicio.webp";
 
 import Index0Portada from "../assets/images/index0/index0-portada.webp";
 import Index0Contenido from "../assets/images/index0/index0-contenido.webp";
@@ -129,6 +128,7 @@ export const TAGS = {
   ASTRO: { name: "Astro", icon: AstroIcon, class: "size-4" },
   GSAP: { name: "GSAP", icon: ToolIcon, class: "size-4" },
   TANSTACK_START: { name: "TanStack Start", icon: ToolIcon, class: "size-4" },
+  LUNORA: { name: "Lunora", icon: ToolIcon, class: "size-4" },
   NODEJS: { name: "Node.js", icon: NodeJSIcon, class: "size-4" },
   TURSO: { name: "TursoDB", icon: TursoIcon, class: "size-4" },
   MONGODB: { name: "MongoDB", icon: MongoDBIcon, class: "size-4" },
@@ -177,6 +177,44 @@ export const TAGS = {
 //      (TypeScript obliga a completar ambos idiomas)
 // ============================================
 export const PROJECTS_BASE = [
+  {
+    key: "nimbo",
+    year: "2026",
+    featured: true,
+    favorite: true,
+    recent: true,
+    link: "https://nimbo.email/",
+    image: nimboInbox,
+    images: [nimboInbox, nimboCompose, nimboHome],
+    tags: [TAGS.TANSTACK_START, TAGS.LUNORA, TAGS.CLOUDFLARE, TAGS.TYPESCRIPT],
+    stack: {
+      frontend: ["TanStack Start", "React 19", "Tailwind CSS 4", "Tiptap"],
+      backend: ["Lunora", "Cloudflare Workers", "Durable Objects"],
+      data: ["Cloudflare D1", "Cloudflare R2"],
+      auth: ["Better Auth", "Passkeys", "TOTP"],
+      services: ["Cloudflare Email Routing", "Cloudflare Email Service"],
+      quality: ["Vitest", "Playwright"],
+    },
+  },
+  {
+    key: "cuadernos",
+    year: "2026",
+    featured: true,
+    favorite: true,
+    recent: true,
+    link: "https://cuadernos.online/",
+    image: cuadernosRoute,
+    images: [cuadernosRoute, cuadernosList, cuadernosHome],
+    tags: [TAGS.TANSTACK_START, TAGS.LUNORA, TAGS.CLOUDFLARE, TAGS.REACT],
+    stack: {
+      frontend: ["TanStack Start", "React 19", "Excalidraw", "Tailwind CSS 4"],
+      backend: ["Lunora", "PartyServer", "WebSocket", "Durable Objects"],
+      data: ["SQLite", "Drizzle ORM", "Cloudflare D1", "Cloudflare R2"],
+      auth: ["Better Auth"],
+      quality: ["Vitest", "Playwright"],
+      infra: ["Cloudflare Workers"],
+    },
+  },
   {
     key: "tiro-score",
     year: "2025 – 2026",
@@ -287,34 +325,10 @@ export const PROJECTS_BASE = [
   {
     key: "vlm360-v2",
     year: "2026",
-    featured: true,
-    favorite: true,
-    link: "https://vlm360.com",
-    image: vlm360Mapa,
-    images: [
-      vlm360Mapa,
-      vlm360Mosaico,
-      vlm360Media,
-      vlm360Hallazgos,
-      vlm360SonarVideo,
-    ],
-    tags: [TAGS.TANSTACK_START, TAGS.CONVEX, TAGS.PYTHON, TAGS.TYPESCRIPT],
-    stack: {
-      frontend: [
-        "TanStack Start",
-        "React 19",
-        "TanStack Query",
-        "TanStack Table",
-        "Tailwind CSS 4",
-        "shadcn/ui",
-      ],
-      backend: ["Convex", "Python workers", "Node workers"],
-      data: ["MapLibre GL 5", "PMTiles", "GDAL", "Tippecanoe", "proj4"],
-      auth: ["Better Auth", "2FA"],
-      services: ["FFmpeg", "Cloudflare R2", "Resend", "Chromium (PDF)"],
-      quality: ["Vitest", "Biome"],
-      infra: ["Railpack", "GitHub Actions"],
-    },
+    featured: false,
+    images: [],
+    tags: [],
+    stack: {},
   },
   {
     key: "fatfingers",
@@ -446,28 +460,10 @@ export const PROJECTS_BASE = [
   {
     key: "vlm360",
     year: "2025 – 2026",
-    featured: true,
-    favorite: true,
-    image: Vlm360Portada,
-    images: [Vlm360Portada, Vlm360Contenido],
-    tags: [TAGS.NEXTJS, TAGS.TAILWIND, TAGS.TYPESCRIPT],
-    stack: {
-      frontend: [
-        "Next.js 16",
-        "React 19",
-        "TanStack Query",
-        "TanStack Table",
-        "Tailwind CSS 4",
-        "shadcn/ui",
-        "Recharts",
-      ],
-      backend: ["Next.js Route Handlers", "Prisma"],
-      data: ["PostgreSQL", "ExcelJS / SheetJS"],
-      auth: ["Clerk"],
-      services: ["AWS S3"],
-      quality: ["Vitest", "Playwright"],
-      infra: ["Coolify", "Nixpacks"],
-    },
+    featured: false,
+    images: [],
+    tags: [],
+    stack: {},
   },
   {
     key: "reactivespa",

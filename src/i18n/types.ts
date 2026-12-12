@@ -30,6 +30,7 @@ export interface ProjectBase {
   /** Repositorio público, si el código es abierto. */
   repo?: string;
   featured: boolean;
+  recent?: boolean;
   favorite?: boolean;
   /** Ruta del caso de estudio, si existe (sin prefijo de idioma). */
   caseStudy?: string;
