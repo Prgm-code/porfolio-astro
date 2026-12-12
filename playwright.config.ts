@@ -16,7 +16,7 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   webServer: {
-    command: "pnpm preview --host 127.0.0.1 --port 4323",
+    command: "pnpm preview --host 127.0.0.1 --port 4323 --ignore-lock",
     url: "http://127.0.0.1:4323",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

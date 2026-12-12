@@ -30,6 +30,7 @@ export interface ProjectBase {
   /** Repositorio público, si el código es abierto. */
   repo?: string;
   featured: boolean;
+  recent?: boolean;
   favorite?: boolean;
   /** Ruta del caso de estudio, si existe (sin prefijo de idioma). */
   caseStudy?: string;
@@ -51,13 +52,11 @@ export interface StackGroup {
 export interface HeroData {
   name: string;
   role: string;
-  supportingText: string;
   cta: { label: string; href: string };
 }
 
 export interface SiteData {
   hero: HeroData;
-  location: string;
   stack: readonly StackGroup[];
   projects: readonly Project[];
   social: {

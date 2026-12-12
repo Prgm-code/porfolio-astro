@@ -1,7 +1,7 @@
 import { UI, type UiDict } from "./ui";
 import { es } from "./data.es";
 import { en } from "./data.en";
-import { LOCATION, PROJECTS_BASE, SITE_NAME, SOCIAL_BASE } from "./data.shared";
+import { PROJECTS_BASE, SITE_NAME, SOCIAL_BASE } from "./data.shared";
 import type { Lang, Project, SiteData } from "./types";
 
 export type { Lang, Project, SiteData, UiDict };
@@ -88,10 +88,8 @@ export function getData(lang: Lang): SiteData {
     hero: {
       name: SITE_NAME,
       role: d.hero.role,
-      supportingText: d.hero.supportingText,
-      cta: { label: d.hero.ctaLabel, href: "#contacto" },
+      cta: { label: d.hero.ctaLabel, href: "#proyectos" },
     },
-    location: LOCATION,
     stack: d.stack,
     projects: getProjects(lang),
     social: { ...SOCIAL_BASE, whatsapp: d.whatsapp },

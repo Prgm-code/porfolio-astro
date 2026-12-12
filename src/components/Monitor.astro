@@ -1,0 +1,34 @@
+---
+import type { Lang } from "../i18n";
+import Editor from "./studio/Editor.astro";
+import Assistant from "./studio/Assistant.astro";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<!-- Coordenadas de las dos pantallas en la foto de 1672 × 941. -->
+<svg
+  class="screens"
+  viewBox="0 0 1672 941"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect x="405" y="326" width="512" height="300" rx="4" fill="#090b0c"></rect>
+  <Editor />
+  <svg x="928" y="256" width="328" height="369" class="chat">
+    <Assistant lang={lang} />
+  </svg>
+</svg>
+
+<style>
+  .screens {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    text-rendering: geometricPrecision;
+  }
+</style>

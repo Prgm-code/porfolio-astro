@@ -1,5 +1,7 @@
 ---
 import "@/styles/global.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "@fontsource-variable/schibsted-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import Header from "../components/Header.astro";
@@ -15,6 +17,7 @@ interface Props {
   keywords?: string;
   ogImage?: string;
   ogImageAlt?: string;
+  home?: boolean;
 }
 
 const {
@@ -24,6 +27,7 @@ const {
   keywords,
   ogImage = "/og-image.png",
   ogImageAlt,
+  home = false,
 } = Astro.props;
 
 if (!Astro.site)
@@ -74,7 +78,11 @@ const personJsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang} data-spanish-home={isSpanishHome ? "true" : undefined}>
+<html
+  lang={lang}
+  data-home={home ? "true" : undefined}
+  data-spanish-home={isSpanishHome ? "true" : undefined}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -102,17 +110,26 @@ const personJsonLd = {
     </script>
     <script is:inline>
       (() => {
-        let theme = "light";
+        const root = document.documentElement;
+        const hour = Number(
+          new Intl.DateTimeFormat("en-GB", {
+            timeZone: "America/Santiago",
+            hour: "2-digit",
+            hourCycle: "h23",
+          }).format(new Date()),
+        );
+        root.dataset.theme = hour >= 7 && hour < 19 ? "light" : "dark";
+        root.dataset.weather = "clear";
         try {
-          const stored = localStorage.getItem("prgm:theme");
-          theme =
-            stored === "dark" || stored === "light"
-              ? stored
-              : matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+          // Mantener la última escena al navegar, antes de cargar el módulo solar.
+          const previous = JSON.parse(
+            sessionStorage.getItem("prgm:scene") || "null",
+          );
+          if (previous) {
+            root.dataset.theme = previous.theme;
+            root.dataset.weather = previous.weather;
+          }
         } catch {}
-        document.documentElement.dataset.theme = theme;
         // Habilita los estilos que dependen de JavaScript antes de pintar.
         document.documentElement.classList.add("js");
       })();
@@ -167,18 +184,8 @@ const personJsonLd = {
     <meta name="twitter:image" content={absoluteOgImage} />
     <meta name="twitter:image:alt" content={socialImageAlt} />
 
-    <!-- Theme Color -->
-    <meta
-      name="theme-color"
-      content="#f4f2ed"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#0f0f0e"
-      media="(prefers-color-scheme: dark)"
-    />
-    <meta name="msapplication-TileColor" content="#f4f2ed" />
+    <meta name="theme-color" content="#f9f7f0" />
+    <meta name="msapplication-TileColor" content="#f9f7f0" />
 
     <!-- Structured data -->
     <script
@@ -189,7 +196,7 @@ const personJsonLd = {
   </head>
   <body id="top">
     <a class="skip-link" href="#contenido">{ui.skipLink}</a>
-    <Header lang={lang} />
+    <Header lang={lang} home={home} />
     <main id="contenido" class="site-shell">
       <slot />
     </main>

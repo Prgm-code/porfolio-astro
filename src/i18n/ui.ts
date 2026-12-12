@@ -7,7 +7,7 @@ const es = {
 
   nav: {
     projects: "Proyectos",
-    stack: "Stack",
+    stack: "Tecnologías",
     contact: "Contacto",
     ariaMain: "Navegación principal",
     ariaMobile: "Navegación móvil",
@@ -18,23 +18,11 @@ const es = {
     themeLabel: "Modo oscuro",
   },
 
-  hero: {
-    pipelineLabel: "Ejemplo de pipeline de despliegue",
-    pipelineTitle: "deploy · main",
-    pipelineStatus: {
-      pending: "En espera",
-      running: "En curso",
-      done: "Listo",
-    },
-    location: "Ubicación",
-    localTime: "Hora local",
-    caseStudy: "Caso de estudio",
-  },
-
   projects: {
     title: "Proyectos",
     count: (shown: number, total: number) => `${shown} de ${total}`,
     regionLabel: "Proyectos destacados",
+    recent: "Reciente",
     listLabel: "Elegir proyecto",
     archiveCta: (total: number) => `Ver los ${total} proyectos`,
     openProject: (title: string) => `Abrir ${title}`,
@@ -128,7 +116,7 @@ const es = {
       "Patricio Gómez Meneses, desarrollador full stack TypeScript en Puerto Montt, Chile. Aplicaciones web con Next.js, NestJS, Convex y PostgreSQL.",
     archiveTitle: "Proyectos | Patricio Gómez",
     archiveDescription:
-      "Proyectos de Patricio Gómez para clientes de salud, transporte, laboratorios e inspección submarina.",
+      "Proyectos de Patricio Gómez en correo electrónico, colaboración en tiempo real, salud y deporte.",
     keywords:
       "desarrollador full stack, Next.js, React, TypeScript, NestJS, Node.js, desarrollo web, aplicaciones web, Chile",
     ogImageAlt: "Patricio Gómez, desarrollador full stack en prgm.cl",
@@ -144,7 +132,7 @@ const en: UiDict = {
 
   nav: {
     projects: "Projects",
-    stack: "Stack",
+    stack: "Technologies",
     contact: "Contact",
     ariaMain: "Main navigation",
     ariaMobile: "Mobile navigation",
@@ -155,19 +143,11 @@ const en: UiDict = {
     themeLabel: "Dark mode",
   },
 
-  hero: {
-    pipelineLabel: "Example deployment pipeline",
-    pipelineTitle: "deploy · main",
-    pipelineStatus: { pending: "Pending", running: "Running", done: "Done" },
-    location: "Location",
-    localTime: "Local time",
-    caseStudy: "Case study",
-  },
-
   projects: {
     title: "Projects",
     count: (shown: number, total: number) => `${shown} of ${total}`,
     regionLabel: "Featured projects",
+    recent: "Recent",
     listLabel: "Choose a project",
     archiveCta: (total: number) => `See all ${total} projects`,
     openProject: (title: string) => `Open ${title}`,
@@ -260,7 +240,7 @@ const en: UiDict = {
       "Patricio Gómez Meneses, full stack TypeScript developer in Puerto Montt, Chile. Web applications with Next.js, NestJS, Convex and PostgreSQL.",
     archiveTitle: "Projects | Patricio Gómez",
     archiveDescription:
-      "Projects by Patricio Gómez for clients in healthcare, transport, laboratories and underwater inspection.",
+      "Projects by Patricio Gómez in email, real-time collaboration, healthcare and sports.",
     keywords:
       "full stack developer, Next.js, React, TypeScript, NestJS, Node.js, web development, web applications, Chile",
     ogImageAlt: "Patricio Gómez, full stack developer at prgm.cl",

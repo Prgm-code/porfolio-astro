@@ -8,11 +8,7 @@ import type { ProjectText, StackGroup } from "./types";
 export const es = {
   hero: {
     role: "Desarrollador full stack",
-    supportingText:
-      "Construyo aplicaciones web y plataformas de gestión de punta a punta: modelo de datos, interfaz, backend y despliegue. Esta es una selección de lo que he hecho para salud, minería, laboratorios e inspección submarina.",
-    ctaLabel: "Contactar",
-    whatsappHref:
-      "https://wa.me/56976990163?text=Hola%20Patricio,%20quisiera%20conversar%20sobre%20un%20proyecto",
+    ctaLabel: "Ver proyectos",
   },
 
   stack: [
@@ -46,6 +42,7 @@ export const es = {
         "APIs REST",
         "Prisma",
         "Convex",
+        "Lunora",
         "Supabase",
         "Strapi",
         "PostgreSQL",
@@ -103,6 +100,37 @@ export const es = {
   ] satisfies readonly StackGroup[],
 
   projects: {
+    nimbo: {
+      title: "Nimbo.email",
+      description:
+        "Correo por invitación en @nimbo.email que envía y recibe a través de Cloudflare, sin un servidor de correo propio.",
+      shortLabel: "Correo electrónico con Cloudflare",
+      overview:
+        "En Nimbo, un solo Worker de Cloudflare sirve la aplicación web, recibe los mensajes de @nimbo.email mediante Email Routing y envía las respuestas con Email Service. Así puedo ofrecer buzones por invitación sin mantener un servidor de correo.",
+      highlights: [
+        "Envío inmediato o programado, con la opción de deshacer un envío reciente.",
+        "Cada buzón sincroniza sus cambios entre dispositivos con su propio Durable Object, y Cloudflare R2 almacena el contenido de los mensajes y los adjuntos.",
+        "Vista por mensaje o por conversación, con panel de lectura opcional.",
+        "Etiquetas, búsqueda y filtros para organizar el correo y posponer lo que puede esperar.",
+        "Editor con guardado automático de borradores, firmas y archivos adjuntos.",
+        "Acceso con claves de paso y opción de activar un segundo factor.",
+      ],
+    },
+    cuadernos: {
+      title: "Cuadernos",
+      description:
+        "El equipo dibuja en una misma pizarra de Excalidraw y ve en tiempo real los cursores y trazos de cada persona.",
+      shortLabel: "Pizarras colaborativas en tiempo real",
+      overview:
+        "Creé Cuadernos para que varias personas puedan dibujar juntas en tiempo real. Cada proyecto reúne sus bocetos en cuadernos y cada página es una pizarra de Excalidraw que se puede compartir por enlace.",
+      highlights: [
+        "Cursores en vivo para ver dónde está trabajando cada persona.",
+        "Sincronización de los cambios pendientes al recuperar la conexión.",
+        "Biblioteca de proyectos con cuadernos, páginas y miniaturas.",
+        "Imágenes y archivos adjuntos junto a los bocetos.",
+        "Historial de versiones y permisos de lectura o edición.",
+      ],
+    },
     "tiro-score": {
       title: "Tiro Score",
       description:
@@ -206,20 +234,13 @@ export const es = {
       ],
     },
     "vlm360-v2": {
-      title: "Vlm360 v2",
+      title: "VLM360 v2",
       description:
-        "Plataforma de reportes para inspecciones submarinas con sónar: mapas con capas GIS, mosaicos de sónar, hallazgos con fotos y videos, y bitácoras de terreno.",
-      shortLabel: "Inspección submarina",
+        "Rediseño y desarrollo de la segunda versión de la aplicación web.",
+      shortLabel: "Proyecto privado",
       overview:
-        "VLM escanea el fondo marino de centros de cultivo con sónar y recupera los objetos que encuentra. La v2, reescrita desde cero, convierte cada inspección en un informe sobre un mapa: capas de jaulas y estaciones, el mosaico de sónar georreferenciado, cada hallazgo con su evidencia y los videos de las pasadas. Las cuadrillas registran su avance en terreno y cada cliente ve solo lo publicado para sus centros.",
-      highlights: [
-        "Constructor de informes sobre MapLibre: capas de jaulas, estaciones, hallazgos y registros multimedia, con mapas base satelital, claro y oscuro.",
-        "Importación de KML, KMZ y shapefiles: un worker en Python con GDAL y Tippecanoe los convierte en PMTiles.",
-        "Mosaico de sónar posicionado con archivos TFW, con ajuste de opacidad, rotación, escala o GPS de terreno, y exportación del compuesto.",
-        "Registros V4LOG de sonares Tritech reconstruidos como barridos polares y codificados a MP4 con FFmpeg.",
-        "Hallazgos con galería de evidencia, y registros con fotos y videos de hasta 4 GB convertidos en el servidor.",
-        "Bitácoras de terreno que funcionan sin conexión, flujo de aprobación y reporte diario en PDF.",
-      ],
+        "Rediseño y desarrollo de la segunda versión de la aplicación web. Por confidencialidad, las pantallas y los detalles técnicos se mantienen en privado.",
+      highlights: [],
     },
     index0: {
       title: "Index0.cc",
@@ -236,19 +257,13 @@ export const es = {
       ],
     },
     vlm360: {
-      title: "Vlm360 v1",
+      title: "VLM360 v1",
       description:
-        "Primera versión de la plataforma de VLM: reportes de inspecciones submarinas por empresa, objetos ubicados sobre la imagen de cada centro, archivos para el cliente y bitácoras de terreno.",
-      shortLabel: "Inspección submarina",
+        "Desarrollo de la primera versión de una aplicación web para uso interno.",
+      shortLabel: "Proyecto privado",
       overview:
-        "VLM escanea el fondo marino de centros de cultivo con sónar y recupera los objetos que encuentra. La v1 reemplazó planillas y correos por una aplicación web: el equipo arma cada reporte con sus nodos y objetos, carga los archivos de la inspección y cada empresa cliente entra a ver solo lo suyo.",
-      highlights: [
-        "Reportes por empresa organizados en nodos, con objetos ubicados sobre la imagen georreferenciada del centro.",
-        "Importación de objetos y coordenadas desde Excel.",
-        "Explorador de archivos por reporte sobre S3, con carpetas para el cliente.",
-        "Bitácora de terreno y libro de petróleo con horómetros, recepciones y consumo.",
-        "Usuarios por invitación con Clerk, aprobación de cuentas y permisos por rol y empresa.",
-      ],
+        "Desarrollo de la primera versión de una aplicación web para uso interno. Por confidencialidad, las pantallas y los detalles técnicos se mantienen en privado.",
+      highlights: [],
     },
     reactivespa: {
       title: "ReactiveSpa.cl",

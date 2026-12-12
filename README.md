@@ -12,6 +12,14 @@ Portfolio profesional de Patricio Gómez, desarrollado con Astro y TypeScript. P
 
 El dominio canónico configurado es [`https://prgm.cl`](https://prgm.cl). Antes de publicar, Vercel/DNS debe redirigir `www.prgm.cl` hacia el dominio raíz, no al revés.
 
+## Luz y clima de la portada
+
+La portada muestra el lago Llanquihue y el volcán Osorno desde Puerto Varas. La luz y la lluvia siguen las condiciones de Puerto Montt. SunCalc calcula la salida y la puesta de sol a partir de coordenadas fijas. El navegador consulta el [pronóstico horario de MET Norway](https://api.met.no/weatherapi/locationforecast/2.0/documentation) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) sin clave y sin solicitar geolocalización. El proveedor recibe la IP del visitante y las coordenadas de Puerto Montt.
+
+Si el pronóstico indica precipitación para la hora en curso, se muestra lluvia. Las horas secas, incluidas las nubladas, usan la vista despejada. El sitio guarda el resultado durante la hora correspondiente. Si la consulta falla, reintenta cada 15 minutos y admite el último dato hasta tres horas desde el inicio de su intervalo. Sin datos utilizables muestra la vista despejada.
+
+El icono alterna el tiempo y el interruptor cambia la luz. Cada ajuste manual se conserva durante la sesión de la pestaña. El botón «Volver al modo automático» del pie restaura ambos valores.
+
 ## Stack
 
 - Astro 7 y TypeScript.
@@ -81,6 +89,6 @@ google-chrome --headless --disable-gpu --allow-file-access-from-files \
 
 ## SEO y publicación
 
-`astro.config.mjs` define el origen canónico. El layout reutiliza `Astro.site` para canonical, hreflang, Open Graph y JSON-LD. El build genera sitemap para las seis rutas y `public/robots.txt` referencia el índice correspondiente.
+`astro.config.mjs` define el origen canónico. El layout reutiliza `Astro.site` para canonical, hreflang, Open Graph y JSON-LD. El build genera el sitemap para las rutas públicas y `public/robots.txt` referencia el índice correspondiente.
 
 Este repositorio no realiza despliegues automáticamente durante el desarrollo local. Antes de publicar se debe ejecutar `pnpm verify` y comprobar que el dominio raíz sea el destino canónico real en Vercel/DNS.

@@ -1,4 +1,6 @@
 ---
+import { SOCIAL_BASE } from "../i18n/data.shared";
+import Weather from "./studio/Weather.astro";
 import {
   alternateUrls,
   getUi,
@@ -9,16 +11,13 @@ import {
 
 interface Props {
   lang: Lang;
+  home?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, home: isHome = false } = Astro.props;
 const ui = getUi(lang);
-
 const homePath = localePath(lang, "/");
-const normalizeForComparison = (path: string) => path.replace(/\/+$/, "");
-const isHome =
-  normalizeForComparison(Astro.url.pathname) ===
-  normalizeForComparison(homePath);
+const otherLang = lang === "es" ? "en" : "es";
 
 const navItems = [
   { section: "proyectos", label: ui.nav.projects },
@@ -39,7 +38,6 @@ const alternates = alternateUrls(Astro.url.pathname);
       class="site-mark"
       aria-label={ui.nav.ariaHome}
     >
-      <span class="site-mark__square" aria-hidden="true"></span>
       <span class="site-mark__name">prgm.cl</span>
     </a>
 
@@ -67,6 +65,22 @@ const alternates = alternateUrls(Astro.url.pathname);
     </nav>
 
     <div class="header-actions">
+      <a
+        class="github-link"
+        href={SOCIAL_BASE.github}
+        target="_blank"
+        rel="noopener noreferrer">GitHub</a
+      >
+      <a
+        class="lang-link"
+        href={alternates[otherLang]}
+        hreflang={otherLang}
+        data-lang-choice={otherLang}
+        aria-label={lang === "es" ? "English" : "Español"}
+      >
+        {otherLang.toUpperCase()}
+      </a>
+      <Weather lang={lang} />
       <button
         type="button"
         class="theme-toggle"
@@ -75,90 +89,13 @@ const alternates = alternateUrls(Astro.url.pathname);
         aria-label={ui.nav.themeLabel}
         title={ui.nav.themeLabel}
       >
-        <svg
-          class="theme-toggle__sun"
-          aria-hidden="true"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.75"
-          stroke-linecap="square"
+        <span class="mode-light" aria-hidden="true"
+          >{lang === "es" ? "Claro" : "Light"}</span
         >
-          <circle cx="12" cy="12" r="4"></circle>
-          <path
-            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-          ></path>
-        </svg>
-        <svg
-          class="theme-toggle__moon"
-          aria-hidden="true"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.75"
-          stroke-linecap="square"
+        <span class="mode-dark" aria-hidden="true"
+          >{lang === "es" ? "Oscuro" : "Dark"}</span
         >
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
-        </svg>
-      </button>
-      <div class="lang-toggle" role="group" aria-label={ui.nav.languageLabel}>
-        <a
-          href={alternates.es}
-          class:list={["lang-toggle__option", lang === "es" && "is-active"]}
-          aria-current={lang === "es" ? "true" : undefined}
-          data-lang-choice="es">ES</a
-        >
-        <a
-          href={alternates.en}
-          class:list={["lang-toggle__option", lang === "en" && "is-active"]}
-          aria-current={lang === "en" ? "true" : undefined}
-          data-lang-choice="en">EN</a
-        >
-      </div>
-    </div>
-
-    <div class="mobile-actions">
-      <button
-        type="button"
-        class="theme-toggle theme-toggle--compact"
-        data-theme-toggle
-        aria-pressed="false"
-        aria-label={ui.nav.themeLabel}
-        title={ui.nav.themeLabel}
-      >
-        <svg
-          class="theme-toggle__sun"
-          aria-hidden="true"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.75"
-          stroke-linecap="square"
-        >
-          <circle cx="12" cy="12" r="4"></circle>
-          <path
-            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-          ></path>
-        </svg>
-        <svg
-          class="theme-toggle__moon"
-          aria-hidden="true"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.75"
-          stroke-linecap="square"
-        >
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
-        </svg>
+        <span class="switch" aria-hidden="true"></span>
       </button>
       <button
         id="mobile-menu-toggle"
@@ -213,6 +150,9 @@ const alternates = alternateUrls(Astro.url.pathname);
       </div>
 
       <div class="mobile-nav__footer">
+        <a href={SOCIAL_BASE.github} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
         <div
           class="lang-toggle lang-toggle--mobile"
           role="group"
@@ -245,13 +185,22 @@ const alternates = alternateUrls(Astro.url.pathname);
     backdrop-filter: blur(10px) saturate(1.2);
     -webkit-backdrop-filter: blur(10px) saturate(1.2);
     border-bottom: 1px solid transparent;
-    transition: border-color var(--transition-base);
+    transition:
+      border-color var(--transition-base),
+      background-color 850ms ease,
+      color 650ms ease;
     /* Se mantiene fijo durante la transición entre páginas */
     view-transition-name: site-header;
   }
 
-  :global(html.is-theme-transition) .site-header {
-    view-transition-name: none;
+  :global([data-home]) .site-header:not(.is-scrolled) {
+    --color-ink: white;
+    --color-accent: #ffda96;
+    --color-line: rgb(255 255 255 / 28%);
+    color: white;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   /* Progreso de lectura, ligado al scroll (sin JavaScript) */
@@ -280,6 +229,10 @@ const alternates = alternateUrls(Astro.url.pathname);
     }
   }
 
+  .site-header.is-scrolled .header-inner {
+    border-color: transparent;
+  }
+
   .site-header.is-scrolled {
     border-bottom-color: var(--color-line);
   }
@@ -287,11 +240,12 @@ const alternates = alternateUrls(Astro.url.pathname);
   .header-inner {
     width: min(100% - var(--page-gutter) * 2, var(--content-width));
     height: var(--header-height);
+    border-bottom: 1px solid var(--color-line);
     margin-inline: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
+    gap: 1rem;
   }
 
   /* Marca */
@@ -302,25 +256,16 @@ const alternates = alternateUrls(Astro.url.pathname);
     white-space: nowrap;
   }
 
-  .site-mark__square {
-    width: 0.7rem;
-    height: 0.7rem;
-    background: var(--color-accent);
-    transition: transform var(--transition-base);
-  }
-
   .site-mark__name {
-    font-weight: 600;
-    font-size: 0.98rem;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1;
+    letter-spacing: -0.055em;
   }
 
   /* Navegación */
   .header-nav {
     display: none;
-  }
-
-  .header-nav {
     position: relative;
   }
 
@@ -359,21 +304,40 @@ const alternates = alternateUrls(Astro.url.pathname);
     gap: 0.35rem;
     padding-block: 0.4rem;
     font-size: 0.9rem;
-    color: var(--color-text-muted);
+    color: var(--color-ink);
     transition: color var(--transition-base);
   }
 
   .nav-link:hover,
   .nav-link:focus-visible,
   .nav-link.is-current {
-    color: var(--color-ink);
+    color: var(--color-accent);
   }
 
-  /* Acciones */
   .header-actions {
-    display: none;
+    display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: clamp(0.6rem, 1.8vw, 1.6rem);
+  }
+  .lang-link,
+  .github-link,
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.875rem;
+  }
+  .lang-link {
+    font: 500 0.8rem var(--font-mono);
+    padding-inline: 0.35rem;
+  }
+  .lang-link:hover,
+  .github-link:hover,
+  .theme-toggle:hover {
+    color: var(--color-accent);
+  }
+  .github-link {
+    display: none;
   }
 
   .lang-toggle {
@@ -403,52 +367,44 @@ const alternates = alternateUrls(Astro.url.pathname);
     color: var(--color-bg);
   }
 
-  /* Tema */
   .theme-toggle {
-    display: inline-grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    background: transparent;
-    border: 1px solid var(--color-line);
-    color: var(--color-ink);
+    gap: 0.7rem;
     cursor: pointer;
-    transition:
-      border-color var(--transition-base),
-      color var(--transition-base);
   }
 
-  .theme-toggle:hover {
-    border-color: var(--color-ink);
-    color: var(--color-accent);
-  }
-
-  .theme-toggle svg {
-    grid-area: 1 / 1;
-    transition:
-      transform 500ms var(--ease-out),
-      opacity 300ms var(--ease-out);
-  }
-
-  .theme-toggle__moon,
-  :global([data-theme="dark"]) .theme-toggle__sun {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.6);
-  }
-
-  :global([data-theme="dark"]) .theme-toggle__moon {
-    opacity: 1;
-    transform: none;
-  }
-
-  .theme-toggle--compact {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .mobile-actions {
+  .switch {
     display: flex;
-    gap: 0.5rem;
+    width: 42px;
+    padding: 3px;
+    border: 1px solid currentColor;
+    border-radius: 2rem;
+  }
+
+  .switch::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    border-radius: 50%;
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  .mode-dark,
+  :global([data-theme="dark"]) .mode-light {
+    display: none;
+  }
+  :global([data-theme="dark"]) .mode-dark {
+    display: inline;
+  }
+  :global([data-theme="dark"]) .switch::before {
+    transform: translateX(20px);
+  }
+
+  @media (max-width: 520px) {
+    .theme-toggle .mode-dark,
+    .theme-toggle .mode-light {
+      display: none;
+    }
   }
 
   /* Toggle móvil */
@@ -461,7 +417,6 @@ const alternates = alternateUrls(Astro.url.pathname);
     height: 2.75rem;
     padding: 0 0.6rem;
     background: transparent;
-    border: 1px solid var(--color-line);
     cursor: pointer;
   }
 
@@ -476,13 +431,12 @@ const alternates = alternateUrls(Astro.url.pathname);
     margin-left: auto;
   }
 
-  @media (min-width: 1081px) {
+  @media (min-width: 901px) {
     .header-nav,
-    .header-actions {
+    .github-link {
       display: flex;
     }
-
-    .mobile-actions {
+    .mobile-toggle {
       display: none;
     }
   }
@@ -558,8 +512,9 @@ const alternates = alternateUrls(Astro.url.pathname);
     gap: 1rem;
     padding-block: 0.9rem;
     border-bottom: 1px solid var(--color-inverse-line);
-    font-size: clamp(1.75rem, 8vw, 2.5rem);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    font-weight: 400;
     letter-spacing: -0.03em;
     line-height: 1.1;
   }
@@ -571,6 +526,12 @@ const alternates = alternateUrls(Astro.url.pathname);
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
+  }
+
+  .mobile-nav__footer > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .lang-toggle--mobile {
@@ -590,6 +551,12 @@ const alternates = alternateUrls(Astro.url.pathname);
 </style>
 
 <script>
+  import {
+    watchConditions,
+    type Theme,
+    type Weather,
+  } from "../scripts/conditions";
+
   const header = document.getElementById("site-header");
   const menuButton = document.getElementById("mobile-menu-toggle");
   const closeButton = document.getElementById("mobile-menu-close");
@@ -643,7 +610,7 @@ const alternates = alternateUrls(Astro.url.pathname);
 
   window.addEventListener("scroll", updateHeaderState, { passive: true });
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 1080) closeMenu({ restoreFocus: false });
+    if (window.innerWidth > 900) closeMenu({ restoreFocus: false });
   });
   menuButton?.addEventListener("click", toggleMenu);
   closeButton?.addEventListener("click", () => closeMenu());
@@ -694,72 +661,91 @@ const alternates = alternateUrls(Astro.url.pathname);
       });
     });
 
-  // Modo claro/oscuro con revelado circular (View Transitions API).
-  const themeToggles = document.querySelectorAll<HTMLButtonElement>(
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLButtonElement>(
     "[data-theme-toggle]",
   );
+  const weatherToggle = document.querySelector<HTMLButtonElement>(
+    "[data-weather-toggle]",
+  );
+  const reset = document.querySelector<HTMLButtonElement>("[data-auto]");
+  const themeColor = document.querySelector<HTMLMetaElement>(
+    'meta[name="theme-color"]',
+  );
+  let manualTheme: Theme | undefined;
+  let manualWeather: Weather | undefined;
+  let autoTheme: Theme = "light";
+  let autoWeather: Weather = "clear";
 
-  function syncThemeToggles() {
-    const isDark = document.documentElement.dataset.theme === "dark";
-    themeToggles.forEach((toggle) =>
-      toggle.setAttribute("aria-pressed", String(isDark)),
-    );
-  }
-
-  function applyTheme(theme: "light" | "dark") {
-    document.documentElement.dataset.theme = theme;
+  function readPreferences() {
     try {
-      localStorage.setItem("prgm:theme", theme);
+      const theme = sessionStorage.getItem("prgm:theme");
+      const weather = sessionStorage.getItem("prgm:weather");
+      manualTheme = theme === "light" || theme === "dark" ? theme : undefined;
+      manualWeather =
+        weather === "rain" || weather === "clear" ? weather : undefined;
     } catch {}
-    syncThemeToggles();
   }
 
-  themeToggles.forEach((toggle) => {
-    toggle.addEventListener("click", () => {
-      const next =
-        document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+  function renderScene() {
+    const theme = manualTheme ?? autoTheme;
+    const weather = manualWeather ?? autoWeather;
+    root.dataset.theme = theme;
+    root.dataset.weather = weather;
+    themeToggle?.setAttribute("aria-pressed", String(theme === "dark"));
+    weatherToggle?.setAttribute("aria-pressed", String(weather === "rain"));
+    if (reset) reset.hidden = !manualTheme && !manualWeather;
+    if (themeColor)
+      themeColor.content = getComputedStyle(root)
+        .getPropertyValue("--color-bg")
+        .trim();
+    try {
+      sessionStorage.setItem("prgm:scene", JSON.stringify({ theme, weather }));
+    } catch {}
+  }
 
-      if (!document.startViewTransition || reducedMotion) {
-        applyTheme(next);
-        return;
-      }
+  function applyTheme(theme: Theme) {
+    manualTheme = theme;
+    try {
+      sessionStorage.setItem("prgm:theme", theme);
+    } catch {}
+    renderScene();
+  }
 
-      const rect = toggle.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      const radius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      );
-
-      const root = document.documentElement;
-      root.classList.add("is-theme-transition");
-      const transition = document.startViewTransition(() => applyTheme(next));
-      transition.finished.finally(() =>
-        root.classList.remove("is-theme-transition"),
-      );
-      transition.ready.then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${radius}px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: 620,
-            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          },
-        );
-      });
-    });
+  themeToggle?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
   });
 
-  syncThemeToggles();
+  weatherToggle?.addEventListener("click", () => {
+    manualWeather = root.dataset.weather === "rain" ? "clear" : "rain";
+    try {
+      sessionStorage.setItem("prgm:weather", manualWeather);
+    } catch {}
+    renderScene();
+  });
+
+  reset?.addEventListener("click", () => {
+    manualTheme = manualWeather = undefined;
+    try {
+      sessionStorage.removeItem("prgm:theme");
+      sessionStorage.removeItem("prgm:weather");
+    } catch {}
+    renderScene();
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    readPreferences();
+    renderScene();
+  });
+
+  readPreferences();
+  watchConditions((theme, weather) => {
+    autoTheme = theme;
+    autoWeather = weather;
+    renderScene();
+  });
 
   // Scrollspy: marca en el menú la sección que se está leyendo.
   const spyNav = document.querySelector<HTMLElement>("[data-scrollspy]");

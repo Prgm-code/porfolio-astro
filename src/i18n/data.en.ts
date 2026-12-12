@@ -7,12 +7,8 @@ import type { ProjectText, StackGroup } from "./types";
 
 export const en = {
   hero: {
-    role: "Full stack developer",
-    supportingText:
-      "I build web applications and management platforms end to end: data model, interface, backend and deployment. This is a selection of my work for healthcare, mining, laboratories and underwater inspection.",
-    ctaLabel: "Get in touch",
-    whatsappHref:
-      "https://wa.me/56976990163?text=Hi%20Patricio,%20I%27d%20like%20to%20talk%20about%20a%20project",
+    role: "Full-stack developer",
+    ctaLabel: "View projects",
   },
 
   stack: [
@@ -46,6 +42,7 @@ export const en = {
         "REST APIs",
         "Prisma",
         "Convex",
+        "Lunora",
         "Supabase",
         "Strapi",
         "PostgreSQL",
@@ -103,6 +100,37 @@ export const en = {
   ] satisfies readonly StackGroup[],
 
   projects: {
+    nimbo: {
+      title: "Nimbo.email",
+      description:
+        "Invite-only email at @nimbo.email that sends and receives through Cloudflare, without a mail server of its own.",
+      shortLabel: "Email built on Cloudflare",
+      overview:
+        "A single Cloudflare Worker serves Nimbo's web app, receives messages for @nimbo.email through Email Routing and sends replies through Email Service. That lets me offer invite-only mailboxes without maintaining a mail server.",
+      highlights: [
+        "Send immediately, schedule delivery or undo a recent send.",
+        "Each mailbox syncs across devices through its own Durable Object, and Cloudflare R2 stores message bodies and attachments.",
+        "Switch between messages and conversations with an optional reading pane.",
+        "Organize mail with labels, search and filters, or snooze messages until later.",
+        "Compose with autosaved drafts, signatures and attachments.",
+        "Sign in with passkeys and enable two-factor authentication.",
+      ],
+    },
+    cuadernos: {
+      title: "Cuadernos",
+      description:
+        "Teammates draw on the same Excalidraw whiteboard and see each other's cursors and strokes in real time.",
+      shortLabel: "Real-time collaborative whiteboards",
+      overview:
+        "I built Cuadernos so teams can sketch together in real time. Each project organizes sketches into notebooks, and every page is an Excalidraw whiteboard that teammates can share by link.",
+      highlights: [
+        "Live cursors show where each teammate is working.",
+        "Pending edits sync when the connection returns.",
+        "Browse notebooks, pages and thumbnails in a project library.",
+        "Keep images and attachments alongside sketches.",
+        "Restore earlier versions and grant view or edit access.",
+      ],
+    },
     "tiro-score": {
       title: "Tiro Score",
       description:
@@ -206,20 +234,13 @@ export const en = {
       ],
     },
     "vlm360-v2": {
-      title: "Vlm360 v2",
+      title: "VLM360 v2",
       description:
-        "Reporting platform for sonar-based underwater inspections: maps with GIS layers, sonar mosaics, findings with photos and videos, and field logbooks.",
-      shortLabel: "Underwater inspection",
+        "Redesigned and rebuilt the web application for its second release.",
+      shortLabel: "Private project",
       overview:
-        "VLM scans the seabed under fish farms with sonar and recovers the objects it finds. Version 2, rebuilt from scratch, turns each inspection into a report on a map: cage and station layers, the georeferenced sonar mosaic, every finding with its evidence and the videos of each pass. Field crews log their progress and each client sees only what has been published for their sites.",
-      highlights: [
-        "Report builder on MapLibre: cage, station, finding and media layers, with satellite, light and dark basemaps.",
-        "KML, KMZ and shapefile imports: a Python worker with GDAL and Tippecanoe turns them into PMTiles.",
-        "Sonar mosaic positioned from TFW files, with opacity, rotation, scale or field GPS adjustments, and export of the composite.",
-        "V4LOG logs from Tritech sonars rebuilt as polar sweeps and encoded to MP4 with FFmpeg.",
-        "Findings with an evidence gallery, and media records with photos and videos up to 4 GB converted on the server.",
-        "Offline-capable field logbooks, an approval workflow and a daily PDF report.",
-      ],
+        "Redesigned and rebuilt the web application for its second release. Screenshots and technical details are confidential.",
+      highlights: [],
     },
     index0: {
       title: "Index0.cc",
@@ -236,19 +257,12 @@ export const en = {
       ],
     },
     vlm360: {
-      title: "Vlm360 v1",
-      description:
-        "The first version of VLM's platform: underwater inspection reports per company, objects placed on each site's image, client files and field logbooks.",
-      shortLabel: "Underwater inspection",
+      title: "VLM360 v1",
+      description: "Built the first version of an internal web application.",
+      shortLabel: "Private project",
       overview:
-        "VLM scans the seabed under fish farms with sonar and recovers the objects it finds. Version 1 replaced spreadsheets and email with a web app: the team builds each report with its nodes and objects, uploads the inspection files, and each client company signs in to see only its own data.",
-      highlights: [
-        "Reports per company organized in nodes, with objects placed on the site's georeferenced image.",
-        "Object and coordinate imports from Excel.",
-        "Per-report file browser on S3, with folders for the client.",
-        "Field logbook and a fuel log with hour meters, deliveries and consumption.",
-        "Invitation-based users with Clerk, account approval and permissions by role and company.",
-      ],
+        "Built the first version of an internal web application. Screenshots and technical details are confidential.",
+      highlights: [],
     },
     reactivespa: {
       title: "ReactiveSpa.cl",
