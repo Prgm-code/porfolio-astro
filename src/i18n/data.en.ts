@@ -103,27 +103,30 @@ export const en = {
     nimbo: {
       title: "Nimbo.email",
       description:
-        "Invite-only email with a personal @nimbo.email address. Read individual messages or follow entire conversations and schedule replies.",
-      shortLabel: "Email service",
+        "Invite-only email at @nimbo.email that sends and receives through Cloudflare, without a mail server of its own.",
+      shortLabel: "Email built on Cloudflare",
       overview:
-        "I built an email service where people can claim an address, receive messages and reply from the same inbox. Each mailbox manages its own state and keeps changes in sync across devices.",
+        "A single Cloudflare Worker serves Nimbo's web app, receives messages for @nimbo.email through Email Routing and sends replies through Email Service. That lets me offer invite-only mailboxes without maintaining a mail server.",
       highlights: [
+        "Send immediately, schedule delivery or undo a recent send.",
+        "Each mailbox syncs across devices through its own Durable Object, and Cloudflare R2 stores message bodies and attachments.",
         "Switch between messages and conversations with an optional reading pane.",
         "Organize mail with labels, search and filters, or snooze messages until later.",
-        "Compose with autosaved drafts, signatures, attachments and scheduled delivery.",
+        "Compose with autosaved drafts, signatures and attachments.",
         "Sign in with passkeys and enable two-factor authentication.",
       ],
     },
     cuadernos: {
       title: "Cuadernos",
       description:
-        "Excalidraw whiteboards organized into project notebooks. Teammates can draw together and return to earlier versions.",
-      shortLabel: "Collaborative whiteboards",
+        "Teammates draw on the same Excalidraw whiteboard and see each other's cursors and strokes in real time.",
+      shortLabel: "Real-time collaborative whiteboards",
       overview:
-        "I built Cuadernos to keep a project's sketches together. Each page is a whiteboard that teammates can edit in real time, with its own version history and a link to share it.",
+        "I built Cuadernos so teams can sketch together in real time. Each project organizes sketches into notebooks, and every page is an Excalidraw whiteboard that teammates can share by link.",
       highlights: [
+        "Live cursors show where each teammate is working.",
+        "Pending edits sync when the connection returns.",
         "Browse notebooks, pages and thumbnails in a project library.",
-        "Draw together with live cursors and sync pending edits when the connection returns.",
         "Keep images and attachments alongside sketches.",
         "Restore earlier versions and grant view or edit access.",
       ],

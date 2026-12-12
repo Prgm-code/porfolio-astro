@@ -103,27 +103,30 @@ export const es = {
     nimbo: {
       title: "Nimbo.email",
       description:
-        "Correo por invitación con dirección @nimbo.email. Puedes leer por conversación o por mensaje y programar tus respuestas.",
-      shortLabel: "Correo electrónico",
+        "Correo por invitación en @nimbo.email que envía y recibe a través de Cloudflare, sin un servidor de correo propio.",
+      shortLabel: "Correo electrónico con Cloudflare",
       overview:
-        "Desarrollé un servicio de correo que permite crear una dirección propia, recibir mensajes y responder desde la misma bandeja. Cada buzón mantiene su estado por separado y sincroniza los cambios entre dispositivos.",
+        "En Nimbo, un solo Worker de Cloudflare sirve la aplicación web, recibe los mensajes de @nimbo.email mediante Email Routing y envía las respuestas con Email Service. Así puedo ofrecer buzones por invitación sin mantener un servidor de correo.",
       highlights: [
-        "Vista por mensaje o por conversación, con un panel de lectura que se puede ocultar.",
+        "Envío inmediato o programado, con la opción de deshacer un envío reciente.",
+        "Cada buzón sincroniza sus cambios entre dispositivos con su propio Durable Object, y Cloudflare R2 almacena el contenido de los mensajes y los adjuntos.",
+        "Vista por mensaje o por conversación, con panel de lectura opcional.",
         "Etiquetas, búsqueda y filtros para organizar el correo y posponer lo que puede esperar.",
-        "Editor con borradores automáticos, firmas, archivos adjuntos y envío programado.",
+        "Editor con guardado automático de borradores, firmas y archivos adjuntos.",
         "Acceso con claves de paso y opción de activar un segundo factor.",
       ],
     },
     cuadernos: {
       title: "Cuadernos",
       description:
-        "Pizarras de Excalidraw organizadas en cuadernos por proyecto. Varias personas pueden dibujar a la vez y volver a una versión anterior.",
-      shortLabel: "Pizarras colaborativas",
+        "El equipo dibuja en una misma pizarra de Excalidraw y ve en tiempo real los cursores y trazos de cada persona.",
+      shortLabel: "Pizarras colaborativas en tiempo real",
       overview:
-        "Creé Cuadernos para mantener juntos los bocetos de un proyecto. Cada página es una pizarra que el equipo puede editar en tiempo real, con su propio historial y un enlace para compartirla.",
+        "Creé Cuadernos para que varias personas puedan dibujar juntas en tiempo real. Cada proyecto reúne sus bocetos en cuadernos y cada página es una pizarra de Excalidraw que se puede compartir por enlace.",
       highlights: [
+        "Cursores en vivo para ver dónde está trabajando cada persona.",
+        "Sincronización de los cambios pendientes al recuperar la conexión.",
         "Biblioteca de proyectos con cuadernos, páginas y miniaturas.",
-        "Dibujo compartido con cursores en vivo y sincronización de los cambios pendientes al recuperar la conexión.",
         "Imágenes y archivos adjuntos junto a los bocetos.",
         "Historial de versiones y permisos de lectura o edición.",
       ],
