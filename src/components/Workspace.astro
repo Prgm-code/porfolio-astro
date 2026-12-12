@@ -2,6 +2,8 @@
 import Monitor from "./Monitor.astro";
 import day from "../assets/images/studio/escritorio.webp";
 import night from "../assets/images/studio/escritorio-noche.webp";
+import rainDay from "../assets/images/studio/escritorio-lluvia.webp";
+import rainNight from "../assets/images/studio/escritorio-noche-lluvia.webp";
 import type { Lang } from "../i18n";
 
 interface Props {
@@ -19,10 +21,33 @@ const { lang } = Astro.props;
       height={day.height}
       fetchpriority="high"
       alt={lang === "es"
-        ? "Escritorio frente al lago con el código del portafolio en el monitor horizontal y T3 Code a pantalla completa en el vertical de la derecha."
-        : "Lakeside desk with portfolio code on the landscape monitor and T3 Code filling the portrait monitor on the right."}
+        ? "Vista del lago Llanquihue y el volcán Osorno desde un escritorio en Puerto Varas. El monitor horizontal muestra el código del portafolio y el vertical, T3 Code."
+        : "A desk in Puerto Varas overlooking Lake Llanquihue and Osorno Volcano. The landscape monitor shows the portfolio code and the portrait monitor shows T3 Code."}
     />
-    <img src={night.src} width={night.width} height={night.height} alt="" />
+    <img
+      class="night"
+      src={night.src}
+      width={night.width}
+      height={night.height}
+      alt=""
+    />
+    <div class="rain">
+      <img
+        src={rainDay.src}
+        width={rainDay.width}
+        height={rainDay.height}
+        alt=""
+        fetchpriority="low"
+      />
+      <img
+        class="night"
+        src={rainNight.src}
+        width={rainNight.width}
+        height={rainNight.height}
+        alt=""
+        fetchpriority="low"
+      />
+    </div>
   </div>
 </div>
 <style>
@@ -43,21 +68,25 @@ const { lang } = Astro.props;
     aspect-ratio: 1672/941;
     transform: translate(-50%, calc(-1 * var(--frame-y, 50%)));
   }
-  img {
+  img,
+  .rain {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     z-index: -1;
   }
-  img:last-child {
+  .night,
+  .rain {
     opacity: 0;
   }
-  :global([data-theme="dark"]) img:last-child {
+  :global([data-theme="dark"]) .night,
+  :global([data-weather="rain"]) .rain {
     opacity: 1;
   }
   @media (prefers-reduced-motion: no-preference) {
-    img:last-child {
+    .night,
+    .rain {
       transition: opacity 1.5s ease-in-out;
     }
   }

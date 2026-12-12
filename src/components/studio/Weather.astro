@@ -1,0 +1,55 @@
+---
+import Sun from "@lucide/astro/icons/sun";
+import CloudRain from "@lucide/astro/icons/cloud-rain";
+import type { Lang } from "../../i18n";
+
+interface Props {
+  lang: Lang;
+}
+---
+
+<button
+  class="weather"
+  type="button"
+  aria-label={Astro.props.lang === "es" ? "Lluvia" : "Rain"}
+  aria-pressed="false"
+  data-weather-toggle
+>
+  <span class="sun" aria-hidden="true"><Sun size={20} /></span>
+  <span class="cloud" aria-hidden="true"><CloudRain size={20} /></span>
+</button>
+
+<style>
+  .weather {
+    display: none;
+    place-items: center;
+    width: 2.25rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  :global(.js) .weather {
+    display: grid;
+  }
+  .weather:hover {
+    color: var(--color-accent);
+  }
+  span {
+    grid-area: 1/1;
+  }
+  .cloud,
+  :global([data-weather="rain"]) .sun {
+    opacity: 0;
+    transform: scale(0.5) rotate(-25deg);
+  }
+  :global([data-weather="rain"]) .cloud {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    span {
+      transition:
+        opacity 0.28s ease,
+        transform 0.35s var(--ease-out);
+    }
+  }
+</style>

@@ -55,9 +55,7 @@ const threads = es
 
   <rect x="125" y="41" width="190" height="39" rx="9" fill="#252629"></rect>
   <text x="136" y="57"
-    >{
-      es ? "Cuando vuelvo al sitio, el tema" : "When I come back, the theme"
-    }</text
+    >{es ? "Al recargar la página, el tema" : "When I reload, the theme"}</text
   >
   <text x="136" y="70"
     >{
@@ -96,7 +94,7 @@ const threads = es
     <g class="diff">
       <text x="9" y="32"> try {"{"}</text>
       <text x="9" y="46" fill="#9ee4b4"
-        >+ localStorage.setItem("prgm:theme", theme);</text
+        >+ sessionStorage.setItem("prgm:theme", theme);</text
       >
       <text x="9" y="60"> {"}"} catch {"{}"}</text>
     </g>

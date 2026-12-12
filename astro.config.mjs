@@ -7,6 +7,12 @@ export default defineConfig({
   site: "https://prgm.cl",
   trailingSlash: "always",
 
+  redirects: {
+    "/paisaje/": "/",
+    "/proceso/": "/",
+    "/en/paisaje/": "/en/",
+    "/en/proceso/": "/en/",
+  },
   integrations: [
     sitemap({
       filter: (url) =>

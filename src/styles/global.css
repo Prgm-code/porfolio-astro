@@ -5,8 +5,8 @@
    ============================================ */
 :root {
   color-scheme: light;
-  --color-bg: #f7f8f5;
-  --color-bg-soft: #ecefeb;
+  --color-bg: #f9f7f0;
+  --color-bg-soft: #f1ede4;
   --color-surface: #ffffff;
   --color-ink: #14211e;
   --color-text: #14211e;
@@ -14,21 +14,21 @@
   --color-text-soft: #53635d;
   --color-line: #cbd3cf;
   --color-line-strong: #94a39b;
-  --color-accent: #14644e;
+  --color-accent: #814220;
   --color-on-accent: #ffffff;
   --color-success: #166534;
   --color-error: #b91c1c;
-  --color-header-bg: rgba(247, 248, 245, 0.9);
+  --color-header-bg: rgb(249 247 240 / 95%);
   --color-scrollbar: #c9c4b8;
   --media-filter: grayscale(1) contrast(1.05);
   --media-tint: #ece6da;
 
   /* Superficie invertida (contacto, footer, menú móvil) */
   --color-inverse-bg: #14211e;
-  --color-inverse-text: #f7f8f5;
+  --color-inverse-text: #f9f7f0;
   --color-inverse-muted: #a8a49b;
   --color-inverse-line: #2f2e2b;
-  --color-inverse-accent: #87dcbb;
+  --color-inverse-accent: #ffce95;
   --color-inverse-ghost: #1f1e1c;
 
   --section-padding: clamp(4.5rem, 8vw, 7rem);
@@ -47,23 +47,19 @@
   --transition-slow: 700ms var(--ease-out);
 }
 
-:root:not([data-cover="paisaje"]) {
-  --font-display: var(--font-sans);
+/* La lluvia enfría la paleta también en el archivo y las fichas. */
+:root[data-weather="rain"] {
+  --color-bg: #eff4f6;
+  --color-bg-soft: #e3ebef;
+  --color-accent: #235978;
+  --color-header-bg: rgb(239 244 246 / 95%);
+  --color-inverse-accent: #9cd4f4;
 }
-:root:not([data-cover="paisaje"]) .section-title {
-  font-size: clamp(2.25rem, 4.4vw, 4.5rem);
-  letter-spacing: -0.06em;
-  font-weight: 530;
-}
-:root[data-cover="proceso"] {
-  --color-bg: #f4f6f8;
-  --color-header-bg: rgb(244 246 248 / 0.94);
-  --color-accent: #215a73;
-}
-:root[data-cover="paisaje"] {
-  --color-bg: #f9f7f0;
-  --color-accent: #814220;
-  --color-header-bg: rgb(249 247 240 / 0.95);
+
+@media (min-width: 640px) and (max-height: 40rem) {
+  :root[data-home] {
+    --header-height: clamp(3rem, 11svh, 4.5rem);
+  }
 }
 
 /* Modo oscuro: tinta sobre carbón, mismo acento algo más luminoso */
@@ -78,7 +74,7 @@
   --color-text-soft: #9facaa;
   --color-line: #273132;
   --color-line-strong: #465354;
-  --color-accent: #87dcbb;
+  --color-accent: #ffce95;
   --color-on-accent: #060809;
   --color-success: #4ade80;
   --color-error: #f87171;
@@ -91,8 +87,16 @@
   --color-inverse-text: #f4f7f6;
   --color-inverse-muted: #b7c5c3;
   --color-inverse-line: #2f2e2b;
-  --color-inverse-accent: #87dcbb;
+  --color-inverse-accent: var(--color-accent);
   --color-inverse-ghost: #22211f;
+}
+
+:root[data-theme="dark"][data-weather="rain"] {
+  --color-bg: #080e14;
+  --color-bg-soft: #111d26;
+  --color-surface: #0e1720;
+  --color-accent: #9cd4f4;
+  --color-header-bg: rgb(8 14 20 / 92%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -494,7 +498,7 @@
 }
 
 .project-carousel__dot.is-active {
-  background: #f7f8f5;
+  background: #f9f7f0;
 }
 
 /* ============================================

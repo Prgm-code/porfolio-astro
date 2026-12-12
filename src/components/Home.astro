@@ -1,20 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import HeroSection from "./HeroSection.astro";
 import ServicesSection from "./ServicesSection.astro";
 import Projects from "./Projects.astro";
 import Contact from "./Contact.astro";
 import { getUi, type Lang } from "../i18n";
 import Landscape from "./Landscape.astro";
-import Workflow from "./Workflow.astro";
 
-const covers = { perfil: HeroSection, paisaje: Landscape, proceso: Workflow };
 interface Props {
   lang: Lang;
-  cover: keyof typeof covers;
 }
-const { lang, cover } = Astro.props;
-const Cover = covers[cover];
+const { lang } = Astro.props;
 const ui = getUi(lang);
 ---
 
@@ -22,9 +17,9 @@ const ui = getUi(lang);
   title={ui.meta.homeTitle}
   description={ui.meta.homeDescription}
   lang={lang}
-  cover={cover}
+  home
 >
-  <Cover lang={lang} />
+  <Landscape lang={lang} />
   <Projects lang={lang} />
   <ServicesSection lang={lang} />
   <Contact lang={lang} />

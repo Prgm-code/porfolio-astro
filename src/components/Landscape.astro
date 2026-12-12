@@ -1,7 +1,6 @@
 ---
 import { getData, type Lang } from "../i18n";
 import Workspace from "./Workspace.astro";
-import LocalTime from "./LocalTime.astro";
 interface Props {
   lang: Lang;
 }
@@ -19,7 +18,6 @@ const [first, last] = hero.name.split(" ");
     </div>
     <div class="caption">
       <a href={hero.cta.href}>{hero.cta.label}</a>
-      <LocalTime lang={lang} />
     </div>
   </div>
 </section>
@@ -32,7 +30,8 @@ const [first, last] = hero.name.split(" ");
     margin-top: calc(-1 * var(--header-height) - 1px);
     min-height: clamp(22.5rem, 100svh, 70vw);
     color: white;
-    --frame-y: 65%;
+    /* Mantener la cumbre del Osorno por debajo del menú al recortar la foto. */
+    --frame-y: 14%;
     background: #05080a;
   }
   #hero::after {
@@ -43,8 +42,8 @@ const [first, last] = hero.name.split(" ");
       linear-gradient(
         180deg,
         rgba(6, 10, 12, 0.86),
-        rgba(6, 10, 12, 0.43) 11%,
-        transparent 23%,
+        rgba(6, 10, 12, 0.43) 9%,
+        transparent 18%,
         transparent 60%,
         rgba(3, 6, 9, 0.58) 78%,
         rgba(3, 6, 9, 0.84) 100%
@@ -81,12 +80,8 @@ const [first, last] = hero.name.split(" ");
   }
   .caption {
     display: flex;
-    flex-direction: column-reverse;
-    align-items: end;
-    gap: 1rem;
     padding-bottom: 0.35rem;
     font-size: 0.9rem;
-    font-variant-numeric: tabular-nums;
   }
   a {
     color: #111918;
@@ -99,9 +94,21 @@ const [first, last] = hero.name.split(" ");
   a:hover {
     background: #ffdc9f;
   }
+  @media (min-aspect-ratio: 2/1) {
+    .scene {
+      padding-bottom: 2svh;
+    }
+    h1 {
+      font-size: min(13svh, 11rem);
+    }
+  }
+  @media (min-aspect-ratio: 11/5) {
+    #hero {
+      --frame-y: 28%;
+    }
+  }
   @media (max-height: 30rem) {
     .caption {
-      gap: 0.5rem;
       font-size: 0.8rem;
     }
     a {
@@ -111,7 +118,6 @@ const [first, last] = hero.name.split(" ");
   @media (max-width: 639px), (max-width: 760px) and (orientation: portrait) {
     #hero {
       min-height: clamp(34rem, 96svh, 97vw + 15rem);
-      --frame-y: 36%;
     }
     .scene {
       flex-direction: column;
@@ -121,9 +127,6 @@ const [first, last] = hero.name.split(" ");
       padding-bottom: 1.5rem;
     }
     .caption {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: center;
       border-top: 1px solid #ffffff66;
       padding: 1.35rem 0 0;
       font-size: 0.8rem;
@@ -136,8 +139,14 @@ const [first, last] = hero.name.split(" ");
       padding: 0.75rem 1.1rem;
     }
     #hero :global(.panorama) {
+      top: max(0px, 5rem - 13.8vw);
       height: min(78%, 97vw);
-      mask-image: linear-gradient(black 75%, transparent);
+      mask-image: linear-gradient(
+        transparent,
+        black 9%,
+        black 75%,
+        transparent
+      );
     }
     #hero::after {
       background: linear-gradient(
@@ -150,7 +159,6 @@ const [first, last] = hero.name.split(" ");
   }
   @media (max-width: 440px) {
     .caption {
-      gap: 0.45rem;
       font-size: 0.71rem;
     }
     a {

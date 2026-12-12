@@ -17,7 +17,7 @@ interface Props {
   keywords?: string;
   ogImage?: string;
   ogImageAlt?: string;
-  cover?: "perfil" | "paisaje" | "proceso";
+  home?: boolean;
 }
 
 const {
@@ -27,7 +27,7 @@ const {
   keywords,
   ogImage = "/og-image.png",
   ogImageAlt,
-  cover,
+  home = false,
 } = Astro.props;
 
 if (!Astro.site)
@@ -80,7 +80,7 @@ const personJsonLd = {
 <!doctype html>
 <html
   lang={lang}
-  data-cover={cover}
+  data-home={home ? "true" : undefined}
   data-spanish-home={isSpanishHome ? "true" : undefined}
 >
   <head>
@@ -110,17 +110,26 @@ const personJsonLd = {
     </script>
     <script is:inline>
       (() => {
-        let theme = "light";
+        const root = document.documentElement;
+        const hour = Number(
+          new Intl.DateTimeFormat("en-GB", {
+            timeZone: "America/Santiago",
+            hour: "2-digit",
+            hourCycle: "h23",
+          }).format(new Date()),
+        );
+        root.dataset.theme = hour >= 7 && hour < 19 ? "light" : "dark";
+        root.dataset.weather = "clear";
         try {
-          const stored = localStorage.getItem("prgm:theme");
-          theme =
-            stored === "dark" || stored === "light"
-              ? stored
-              : matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+          // Mantener la última escena al navegar, antes de cargar el módulo solar.
+          const previous = JSON.parse(
+            sessionStorage.getItem("prgm:scene") || "null",
+          );
+          if (previous) {
+            root.dataset.theme = previous.theme;
+            root.dataset.weather = previous.weather;
+          }
         } catch {}
-        document.documentElement.dataset.theme = theme;
         // Habilita los estilos que dependen de JavaScript antes de pintar.
         document.documentElement.classList.add("js");
       })();
@@ -146,12 +155,7 @@ const personJsonLd = {
     <meta name="description" content={description} />
     <meta name="author" content={FULL_NAME} />
     <meta name="keywords" content={keywords ?? ui.meta.keywords} />
-    <meta
-      name="robots"
-      content={cover && cover !== "perfil"
-        ? "noindex, follow"
-        : "index, follow, max-image-preview:large"}
-    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <!-- Hreflang -->
     <link rel="alternate" hreflang="es-CL" href={esUrl} />
@@ -180,18 +184,8 @@ const personJsonLd = {
     <meta name="twitter:image" content={absoluteOgImage} />
     <meta name="twitter:image:alt" content={socialImageAlt} />
 
-    <!-- Theme Color -->
-    <meta
-      name="theme-color"
-      content="#f7f8f5"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#060809"
-      media="(prefers-color-scheme: dark)"
-    />
-    <meta name="msapplication-TileColor" content="#f7f8f5" />
+    <meta name="theme-color" content="#f9f7f0" />
+    <meta name="msapplication-TileColor" content="#f9f7f0" />
 
     <!-- Structured data -->
     <script
@@ -202,7 +196,7 @@ const personJsonLd = {
   </head>
   <body id="top">
     <a class="skip-link" href="#contenido">{ui.skipLink}</a>
-    <Header lang={lang} home={!!cover} />
+    <Header lang={lang} home={home} />
     <main id="contenido" class="site-shell">
       <slot />
     </main>

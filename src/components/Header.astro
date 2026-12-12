@@ -1,5 +1,6 @@
 ---
 import { SOCIAL_BASE } from "../i18n/data.shared";
+import Weather from "./studio/Weather.astro";
 import {
   alternateUrls,
   getUi,
@@ -79,6 +80,7 @@ const alternates = alternateUrls(Astro.url.pathname);
       >
         {otherLang.toUpperCase()}
       </a>
+      <Weather lang={lang} />
       <button
         type="button"
         class="theme-toggle"
@@ -191,7 +193,7 @@ const alternates = alternateUrls(Astro.url.pathname);
     view-transition-name: site-header;
   }
 
-  :global([data-cover="paisaje"]) .site-header:not(.is-scrolled) {
+  :global([data-home]) .site-header:not(.is-scrolled) {
     --color-ink: white;
     --color-accent: #ffda96;
     --color-line: rgb(255 255 255 / 28%);
@@ -549,6 +551,12 @@ const alternates = alternateUrls(Astro.url.pathname);
 </style>
 
 <script>
+  import {
+    watchConditions,
+    type Theme,
+    type Weather,
+  } from "../scripts/conditions";
+
   const header = document.getElementById("site-header");
   const menuButton = document.getElementById("mobile-menu-toggle");
   const closeButton = document.getElementById("mobile-menu-close");
@@ -653,35 +661,80 @@ const alternates = alternateUrls(Astro.url.pathname);
       });
     });
 
-  // El cambio de tema y la luz del estudio se sincronizan por CSS.
-  const themeToggles = document.querySelectorAll<HTMLButtonElement>(
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLButtonElement>(
     "[data-theme-toggle]",
   );
+  const weatherToggle = document.querySelector<HTMLButtonElement>(
+    "[data-weather-toggle]",
+  );
+  const reset = document.querySelector<HTMLButtonElement>("[data-auto]");
+  const themeColor = document.querySelector<HTMLMetaElement>(
+    'meta[name="theme-color"]',
+  );
+  let manualTheme: Theme | undefined;
+  let manualWeather: Weather | undefined;
+  let autoTheme: Theme = "light";
+  let autoWeather: Weather = "clear";
+  try {
+    const theme = sessionStorage.getItem("prgm:theme");
+    const weather = sessionStorage.getItem("prgm:weather");
+    if (theme === "light" || theme === "dark") manualTheme = theme;
+    if (weather === "rain" || weather === "clear") manualWeather = weather;
+  } catch {}
 
-  function syncThemeToggles() {
-    const isDark = document.documentElement.dataset.theme === "dark";
-    themeToggles.forEach((toggle) =>
-      toggle.setAttribute("aria-pressed", String(isDark)),
-    );
-  }
-
-  function applyTheme(theme: "light" | "dark") {
-    document.documentElement.dataset.theme = theme;
+  function renderScene() {
+    const theme = manualTheme ?? autoTheme;
+    const weather = manualWeather ?? autoWeather;
+    root.dataset.theme = theme;
+    root.dataset.weather = weather;
+    themeToggle?.setAttribute("aria-pressed", String(theme === "dark"));
+    weatherToggle?.setAttribute("aria-pressed", String(weather === "rain"));
+    if (reset) reset.hidden = !manualTheme && !manualWeather;
+    if (themeColor)
+      themeColor.content = getComputedStyle(root)
+        .getPropertyValue("--color-bg")
+        .trim();
     try {
-      localStorage.setItem("prgm:theme", theme);
+      sessionStorage.setItem("prgm:scene", JSON.stringify({ theme, weather }));
     } catch {}
-    syncThemeToggles();
   }
 
-  themeToggles.forEach((toggle) => {
-    toggle.addEventListener("click", () => {
-      const next =
-        document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      applyTheme(next);
-    });
+  function applyTheme(theme: Theme) {
+    manualTheme = theme;
+    try {
+      sessionStorage.setItem("prgm:theme", theme);
+    } catch {}
+    renderScene();
+  }
+
+  themeToggle?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
   });
 
-  syncThemeToggles();
+  weatherToggle?.addEventListener("click", () => {
+    manualWeather = root.dataset.weather === "rain" ? "clear" : "rain";
+    try {
+      sessionStorage.setItem("prgm:weather", manualWeather);
+    } catch {}
+    renderScene();
+  });
+
+  reset?.addEventListener("click", () => {
+    manualTheme = manualWeather = undefined;
+    try {
+      sessionStorage.removeItem("prgm:theme");
+      sessionStorage.removeItem("prgm:weather");
+    } catch {}
+    renderScene();
+  });
+
+  watchConditions((theme, weather) => {
+    autoTheme = theme;
+    autoWeather = weather;
+    renderScene();
+  });
 
   // Scrollspy: marca en el menú la sección que se está leyendo.
   const spyNav = document.querySelector<HTMLElement>("[data-scrollspy]");

@@ -51,13 +51,11 @@ export interface StackGroup {
 export interface HeroData {
   name: string;
   role: string;
-  supportingText: string;
   cta: { label: string; href: string };
 }
 
 export interface SiteData {
   hero: HeroData;
-  location: string;
   stack: readonly StackGroup[];
   projects: readonly Project[];
   social: {

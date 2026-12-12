@@ -18,8 +18,6 @@ const es = {
     themeLabel: "Modo oscuro",
   },
 
-  hero: { localTime: "Hora local" },
-
   projects: {
     title: "Proyectos",
     count: (shown: number, total: number) => `${shown} de ${total}`,
@@ -143,8 +141,6 @@ const en: UiDict = {
     languageLabel: "Language",
     themeLabel: "Dark mode",
   },
-
-  hero: { localTime: "Local time" },
 
   projects: {
     title: "Projects",

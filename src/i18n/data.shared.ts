@@ -610,5 +610,3 @@ export const SOCIAL_BASE = {
   linkedin: "https://www.linkedin.com/in/prgm/",
   email: "mailto:contacto@prgm.cl",
 } as const;
-
-export const LOCATION = "Puerto Montt, Chile";

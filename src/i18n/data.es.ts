@@ -8,8 +8,6 @@ import type { ProjectText, StackGroup } from "./types";
 export const es = {
   hero: {
     role: "Desarrollador full stack",
-    supportingText:
-      "Diseño y desarrollo aplicaciones web en el sur de Chile. He creado desde agendas clínicas hasta sistemas de gestión para clubes deportivos.",
     ctaLabel: "Ver proyectos",
   },
 

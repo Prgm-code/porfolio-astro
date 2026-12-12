@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, forecast, forecastUrl } from "./fixtures";
 
 for (const locale of [
   {
@@ -118,29 +118,87 @@ test("each featured project links to its detail page", async ({ page }) => {
   );
 });
 
-test("studio lighting follows the selected theme and persists after reload", async ({
+test("Puerto Montt controls the light and rain independently of the visitor", async ({
   page,
 }) => {
-  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.clock.setFixedTime(new Date("2026-06-21T16:12:00Z"));
+  let calls = 0;
+  await page.route(forecastUrl, (route) => {
+    calls++;
+    return route.fulfill({ json: forecast("2026-06-21T16:00:00Z", 1.4) });
+  });
   await page.goto("/");
-  const toggle = page.locator("[data-theme-toggle]:visible");
-  const night = page.locator("#hero .panorama img").last();
-
-  await expect(night).toHaveCSS("opacity", "0");
-  await toggle.click();
-  await expect(night).toHaveCSS("opacity", "1");
+  const root = page.locator("html");
+  const weather = page.getByRole("button", { name: "Lluvia", exact: true });
+  const theme = page.locator("[data-theme-toggle]");
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await expect(weather).toHaveAttribute("aria-pressed", "true");
+  await expect(weather).toHaveText("");
+  await expect(page.locator(".panorama .rain")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".rain .night")).toHaveCSS("opacity", "0");
+  await weather.click();
+  await expect(root).toHaveAttribute("data-weather", "clear");
+  await expect(page.locator(".weather .sun")).toHaveCSS("opacity", "1");
+  await theme.click();
+  await expect(page.locator(".frame > .night")).toHaveCSS("opacity", "1");
   await page.reload();
-  await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  await expect(night).toHaveCSS("opacity", "1");
+  await expect(weather).toHaveAttribute("aria-pressed", "false");
+  await expect(theme).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".lang-link").click();
+  await expect(page).toHaveURL("/en/");
+  await page.goto("/en/proyectos/chronus/");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(root).toHaveAttribute("data-weather", "clear");
+  await page.getByRole("button", { name: "Restore automatic mode" }).click();
+  await expect(root).toHaveAttribute("data-weather", "rain");
+  await expect(root).toHaveAttribute("data-theme", "light");
+  expect(calls).toBe(1);
+});
+
+test("a failed forecast does not disable solar time or manual choices", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2026-06-21T05:30:00Z"));
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.route(forecastUrl, (route) => route.abort());
+  await page.goto("/");
+  await expect(page.locator("[data-theme-toggle]")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  const toggle = page.locator("[data-weather-toggle]");
   await toggle.click();
-  await expect(night).toHaveCSS("opacity", "0");
-  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".weather .cloud")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".panorama .rain")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".panorama .rain .night")).toHaveCSS(
+    "opacity",
+    "1",
+  );
+  await toggle.click();
+  await expect(page.locator(".panorama .rain")).toHaveCSS("opacity", "0");
+});
+
+test("a late weather response respects the visitor's selection", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2026-06-21T16:12:00Z"));
+  const request = Promise.withResolvers<void>();
+  await page.route(forecastUrl, async (route) => {
+    await request.promise;
+    await route.fulfill({ json: forecast("2026-06-21T16:00:00Z", 0) });
+  });
+  await page.goto("/");
+  await page.locator("[data-weather-toggle]").click();
+  request.resolve();
+  await page.waitForFunction(() => localStorage.getItem("prgm:forecast"));
+  await expect(page.locator("html")).toHaveAttribute("data-weather", "rain");
 });
 
 test("the studio shows the theme handler and full-screen T3 Code", async ({
   page,
 }) => {
-  await page.goto("/paisaje/");
+  await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator("#studio-lines")).toContainText("applyTheme(next)");
   const vertical = page.locator(".panorama .chat");
@@ -153,42 +211,20 @@ test("the studio shows the theme handler and full-screen T3 Code", async ({
   expect(bounds).toEqual({ x: 0, y: 0, width: 328, height: 369 });
 });
 
-for (const path of ["/paisaje/", "/proceso/"]) {
-  test(`${path} keeps the selected cover when switching language and theme`, async ({
+for (const path of ["/", "/en/"]) {
+  test(`${path} is the destination of the old cover links`, async ({
     page,
   }) => {
-    await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
-    await page.goto(path);
-    await page.locator("[data-theme-toggle]").click();
-    await page.locator(".lang-link").click();
-    await expect(page).toHaveURL("/en" + path);
-    await expect(page.locator(".panorama img").last()).toHaveCSS(
-      "opacity",
-      "1",
-    );
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      /noindex/,
-    );
-    await page.locator('#hero a[href="#proyectos"]').click();
-    await expect(page).toHaveURL("/en" + path + "#proyectos");
+    for (const alias of ["paisaje", "proceso"]) {
+      await page.goto(path + alias + "/");
+      await expect(page).toHaveURL(path);
+      await expect(page.locator("#hero .scene")).toBeVisible();
+      await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute(
+        "content",
+        /noindex/,
+      );
+    }
   });
-}
-test("the workflow shows a diff and runs a two-event sync locally", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/proceso/");
-  await page.locator('label[for="code"]').click();
-  await expect(page.locator(".code")).toContainText("byId.set");
-  await page.locator('label[for="terminal"]').click();
-  await page.locator("[data-run]").click();
-  await expect(page.locator("output")).toHaveText(
-    "2 eventos después de sincronizar dos veces",
-  );
-});
-
-for (const path of ["/paisaje/", "/en/paisaje/"]) {
   test(`${path} fits the introduction below the monitors on widescreen displays`, async ({
     page,
   }) => {
@@ -225,7 +261,7 @@ for (const path of ["/paisaje/", "/en/paisaje/"]) {
   });
 }
 
-for (const path of ["/", "/paisaje/", "/proceso/"]) {
+for (const path of ["/", "/en/"]) {
   test(`${path} keeps both monitor proportions and shows the whole setup`, async ({
     page,
   }) => {
