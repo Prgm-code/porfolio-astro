@@ -117,3 +117,135 @@ test("each featured project links to its detail page", async ({ page }) => {
     "/proyectos/misport/",
   );
 });
+
+test("studio lighting follows the selected theme and persists after reload", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/");
+  const toggle = page.locator("[data-theme-toggle]:visible");
+  const night = page.locator("#hero .panorama img").last();
+
+  await expect(night).toHaveCSS("opacity", "0");
+  await toggle.click();
+  await expect(night).toHaveCSS("opacity", "1");
+  await page.reload();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(night).toHaveCSS("opacity", "1");
+  await toggle.click();
+  await expect(night).toHaveCSS("opacity", "0");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+});
+
+test("the studio shows the theme handler and full-screen T3 Code", async ({
+  page,
+}) => {
+  await page.goto("/paisaje/");
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator("#studio-lines")).toContainText("applyTheme(next)");
+  const vertical = page.locator(".panorama .chat");
+  await expect(vertical.locator(".assistant")).toContainText("T3 Code");
+  await expect(vertical.locator(".preview, image")).toHaveCount(0);
+  const bounds = await vertical.locator(".assistant").evaluate((node) => {
+    const { x, y, width, height } = (node as SVGGElement).getBBox();
+    return { x, y, width, height };
+  });
+  expect(bounds).toEqual({ x: 0, y: 0, width: 328, height: 369 });
+});
+
+for (const path of ["/paisaje/", "/proceso/"]) {
+  test(`${path} keeps the selected cover when switching language and theme`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+    await page.goto(path);
+    await page.locator("[data-theme-toggle]").click();
+    await page.locator(".lang-link").click();
+    await expect(page).toHaveURL("/en" + path);
+    await expect(page.locator(".panorama img").last()).toHaveCSS(
+      "opacity",
+      "1",
+    );
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      /noindex/,
+    );
+    await page.locator('#hero a[href="#proyectos"]').click();
+    await expect(page).toHaveURL("/en" + path + "#proyectos");
+  });
+}
+test("the workflow shows a diff and runs a two-event sync locally", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/proceso/");
+  await page.locator('label[for="code"]').click();
+  await expect(page.locator(".code")).toContainText("byId.set");
+  await page.locator('label[for="terminal"]').click();
+  await page.locator("[data-run]").click();
+  await expect(page.locator("output")).toHaveText(
+    "2 eventos después de sincronizar dos veces",
+  );
+});
+
+for (const path of ["/paisaje/", "/en/paisaje/"]) {
+  test(`${path} fits the introduction below the monitors on widescreen displays`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [
+      [640, 360],
+      [1280, 720],
+      [1366, 640],
+      [1920, 1080],
+      [1990, 1016],
+      [2560, 1440],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const { monitorsBottom, textTop, textBottom } = await page
+        .locator("#hero")
+        .evaluate((hero) => {
+          const bounds = (selector: string) =>
+            hero.querySelector(selector)!.getBoundingClientRect();
+          const intro = bounds(".intro");
+          const caption = bounds(".caption");
+          return {
+            monitorsBottom: Math.max(
+              bounds(".editor").bottom,
+              bounds(".chat").bottom,
+            ),
+            textTop: Math.min(intro.top, caption.top),
+            textBottom: Math.max(intro.bottom, caption.bottom),
+          };
+        });
+      expect(textTop).toBeGreaterThan(monitorsBottom);
+      expect(textBottom).toBeLessThan(height);
+    }
+  });
+}
+
+for (const path of ["/", "/paisaje/", "/proceso/"]) {
+  test(`${path} keeps both monitor proportions and shows the whole setup`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [390, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [frame, editor, chat] = await page
+        .locator(
+          "#hero .panorama, #hero .panorama .editor, #hero .panorama .chat",
+        )
+        .evaluateAll((nodes) =>
+          nodes.map((node) => node.getBoundingClientRect().toJSON()),
+        );
+      expect(editor.width / editor.height).toBeCloseTo(16 / 9, 3);
+      expect(chat.width / chat.height).toBeCloseTo(8 / 9, 3);
+      expect(editor.width / chat.width).toBeCloseTo(1.5, 3);
+      expect(editor.left).toBeGreaterThanOrEqual(frame.left);
+      expect(editor.right).toBeLessThan(chat.left);
+      expect(chat.right).toBeLessThanOrEqual(frame.right);
+    }
+  });
+}

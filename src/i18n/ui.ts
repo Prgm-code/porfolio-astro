@@ -7,7 +7,7 @@ const es = {
 
   nav: {
     projects: "Proyectos",
-    stack: "Stack",
+    stack: "Tecnologías",
     contact: "Contacto",
     ariaMain: "Navegación principal",
     ariaMobile: "Navegación móvil",
@@ -18,18 +18,7 @@ const es = {
     themeLabel: "Modo oscuro",
   },
 
-  hero: {
-    pipelineLabel: "Ejemplo de pipeline de despliegue",
-    pipelineTitle: "deploy · main",
-    pipelineStatus: {
-      pending: "En espera",
-      running: "En curso",
-      done: "Listo",
-    },
-    location: "Ubicación",
-    localTime: "Hora local",
-    caseStudy: "Caso de estudio",
-  },
+  hero: { localTime: "Hora local" },
 
   projects: {
     title: "Proyectos",
@@ -144,7 +133,7 @@ const en: UiDict = {
 
   nav: {
     projects: "Projects",
-    stack: "Stack",
+    stack: "Technologies",
     contact: "Contact",
     ariaMain: "Main navigation",
     ariaMobile: "Mobile navigation",
@@ -155,14 +144,7 @@ const en: UiDict = {
     themeLabel: "Dark mode",
   },
 
-  hero: {
-    pipelineLabel: "Example deployment pipeline",
-    pipelineTitle: "deploy · main",
-    pipelineStatus: { pending: "Pending", running: "Running", done: "Done" },
-    location: "Location",
-    localTime: "Local time",
-    caseStudy: "Case study",
-  },
+  hero: { localTime: "Local time" },
 
   projects: {
     title: "Projects",

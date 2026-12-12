@@ -9,6 +9,8 @@ export default defineConfig({
 
   integrations: [
     sitemap({
+      filter: (url) =>
+        !/^\/(en\/)?(paisaje|proceso)\/$/.test(new URL(url).pathname),
       i18n: {
         defaultLocale: "es",
         locales: {

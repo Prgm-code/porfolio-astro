@@ -1,0 +1,64 @@
+---
+import Monitor from "./Monitor.astro";
+import day from "../assets/images/studio/escritorio.webp";
+import night from "../assets/images/studio/escritorio-noche.webp";
+import type { Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<div class="panorama">
+  <div class="frame">
+    <Monitor lang={lang} />
+    <img
+      src={day.src}
+      width={day.width}
+      height={day.height}
+      fetchpriority="high"
+      alt={lang === "es"
+        ? "Escritorio frente al lago con el código del portafolio en el monitor horizontal y T3 Code a pantalla completa en el vertical de la derecha."
+        : "Lakeside desk with portfolio code on the landscape monitor and T3 Code filling the portrait monitor on the right."}
+    />
+    <img src={night.src} width={night.width} height={night.height} alt="" />
+  </div>
+</div>
+<style>
+  .panorama {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #10171b;
+    container-type: size;
+  }
+  /* La foto y el editor comparten una escala, incluso cuando el encuadre recorta los costados. */
+  .frame {
+    position: absolute;
+    isolation: isolate;
+    top: var(--frame-y, 50%);
+    left: 50%;
+    width: max(100cqw, 100cqh * 1672 / 941);
+    aspect-ratio: 1672/941;
+    transform: translate(-50%, calc(-1 * var(--frame-y, 50%)));
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+  img:last-child {
+    opacity: 0;
+  }
+  :global([data-theme="dark"]) img:last-child {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    img:last-child {
+      transition: opacity 1.5s ease-in-out;
+    }
+  }
+</style>

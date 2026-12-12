@@ -1,0 +1,42 @@
+---
+import { getUi, type Lang } from "../i18n";
+import { LOCATION } from "../i18n/data.shared";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<span class="location"
+  >{LOCATION}<span data-clock hidden>
+    <span aria-hidden="true"> · </span><span class="sr-only"
+      >{getUi(lang).hero.localTime}</span
+    >
+    <time></time>
+  </span></span
+>
+<style>
+  .location {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>
+<script>
+  const clock = document.querySelector<HTMLElement>("[data-clock]");
+  const time = clock?.querySelector("time");
+  if (clock && time) {
+    const format = new Intl.DateTimeFormat(document.documentElement.lang, {
+      timeZone: "America/Santiago",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
+    const render = () => {
+      const now = new Date();
+      time.textContent = format.format(now);
+      window.setTimeout(render, 60_000 - (now.getTime() % 60_000));
+    };
+    render();
+    clock.hidden = false;
+  }
+</script>

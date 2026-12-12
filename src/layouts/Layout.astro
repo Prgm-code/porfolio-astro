@@ -1,5 +1,7 @@
 ---
 import "@/styles/global.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "@fontsource-variable/schibsted-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import Header from "../components/Header.astro";
@@ -15,6 +17,7 @@ interface Props {
   keywords?: string;
   ogImage?: string;
   ogImageAlt?: string;
+  cover?: "perfil" | "paisaje" | "proceso";
 }
 
 const {
@@ -24,6 +27,7 @@ const {
   keywords,
   ogImage = "/og-image.png",
   ogImageAlt,
+  cover,
 } = Astro.props;
 
 if (!Astro.site)
@@ -74,7 +78,11 @@ const personJsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang} data-spanish-home={isSpanishHome ? "true" : undefined}>
+<html
+  lang={lang}
+  data-cover={cover}
+  data-spanish-home={isSpanishHome ? "true" : undefined}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -138,7 +146,12 @@ const personJsonLd = {
     <meta name="description" content={description} />
     <meta name="author" content={FULL_NAME} />
     <meta name="keywords" content={keywords ?? ui.meta.keywords} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta
+      name="robots"
+      content={cover && cover !== "perfil"
+        ? "noindex, follow"
+        : "index, follow, max-image-preview:large"}
+    />
 
     <!-- Hreflang -->
     <link rel="alternate" hreflang="es-CL" href={esUrl} />
@@ -170,15 +183,15 @@ const personJsonLd = {
     <!-- Theme Color -->
     <meta
       name="theme-color"
-      content="#f4f2ed"
+      content="#f7f8f5"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#0f0f0e"
+      content="#060809"
       media="(prefers-color-scheme: dark)"
     />
-    <meta name="msapplication-TileColor" content="#f4f2ed" />
+    <meta name="msapplication-TileColor" content="#f7f8f5" />
 
     <!-- Structured data -->
     <script
@@ -189,7 +202,7 @@ const personJsonLd = {
   </head>
   <body id="top">
     <a class="skip-link" href="#contenido">{ui.skipLink}</a>
-    <Header lang={lang} />
+    <Header lang={lang} home={!!cover} />
     <main id="contenido" class="site-shell">
       <slot />
     </main>

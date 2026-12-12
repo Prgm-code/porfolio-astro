@@ -9,10 +9,8 @@ export const es = {
   hero: {
     role: "Desarrollador full stack",
     supportingText:
-      "Construyo aplicaciones web y plataformas de gestión de punta a punta: modelo de datos, interfaz, backend y despliegue. Esta es una selección de lo que he hecho para salud, minería, laboratorios e inspección submarina.",
-    ctaLabel: "Contactar",
-    whatsappHref:
-      "https://wa.me/56976990163?text=Hola%20Patricio,%20quisiera%20conversar%20sobre%20un%20proyecto",
+      "Diseño y desarrollo aplicaciones web en el sur de Chile. He creado desde agendas clínicas hasta sistemas de gestión para clubes deportivos.",
+    ctaLabel: "Ver proyectos",
   },
 
   stack: [

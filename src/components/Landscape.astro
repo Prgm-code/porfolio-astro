@@ -1,0 +1,163 @@
+---
+import { getData, type Lang } from "../i18n";
+import Workspace from "./Workspace.astro";
+import LocalTime from "./LocalTime.astro";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { hero } = getData(lang);
+const [first, last] = hero.name.split(" ");
+---
+
+<section id="hero">
+  <Workspace lang={lang} />
+  <div class="scene section-inner">
+    <div class="intro">
+      <p>{hero.role}</p>
+      <h1>{first} <em>{last}</em></h1>
+    </div>
+    <div class="caption">
+      <a href={hero.cta.href}>{hero.cta.label}</a>
+      <LocalTime lang={lang} />
+    </div>
+  </div>
+</section>
+
+<style>
+  #hero {
+    isolation: isolate;
+    display: grid;
+    position: relative;
+    margin-top: calc(-1 * var(--header-height) - 1px);
+    min-height: clamp(22.5rem, 100svh, 70vw);
+    color: white;
+    --frame-y: 65%;
+    background: #05080a;
+  }
+  #hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(6, 10, 12, 0.86),
+        rgba(6, 10, 12, 0.43) 11%,
+        transparent 23%,
+        transparent 60%,
+        rgba(3, 6, 9, 0.58) 78%,
+        rgba(3, 6, 9, 0.84) 100%
+      ),
+      linear-gradient(
+        55deg,
+        rgba(3, 8, 10, 0.88),
+        rgba(4, 7, 10, 0.45) 27%,
+        transparent 54%
+      );
+  }
+  .scene {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: calc(var(--header-height) + 3rem) min(5svh, 3.5vw, 5rem);
+  }
+  p {
+    font-size: clamp(1rem, 1.45vw, 1.4rem);
+    letter-spacing: 0.01em;
+    font-weight: 500;
+    text-shadow: 0 1px 8px #000;
+  }
+  h1 {
+    font: 400 clamp(3rem, min(11vw, 16svh), 11rem)/0.92 var(--font-display);
+    letter-spacing: -0.048em;
+    margin: 0.08em 0 0 -0.035em;
+  }
+  em {
+    font-weight: 400;
+  }
+  .caption {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: end;
+    gap: 1rem;
+    padding-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  a {
+    color: #111918;
+    background: #fffdf7;
+    padding: 0.8rem 1.65rem;
+    border-radius: 2rem;
+    font-weight: 550;
+    transition: background-color 0.25s;
+  }
+  a:hover {
+    background: #ffdc9f;
+  }
+  @media (max-height: 30rem) {
+    .caption {
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+    a {
+      padding: 0.65rem 1.1rem;
+    }
+  }
+  @media (max-width: 639px), (max-width: 760px) and (orientation: portrait) {
+    #hero {
+      min-height: clamp(34rem, 96svh, 97vw + 15rem);
+      --frame-y: 36%;
+    }
+    .scene {
+      flex-direction: column;
+      justify-content: end;
+      align-items: stretch;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+    .caption {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #ffffff66;
+      padding: 1.35rem 0 0;
+      font-size: 0.8rem;
+    }
+    h1 {
+      font-size: 15vw;
+      margin-top: 0.8rem;
+    }
+    a {
+      padding: 0.75rem 1.1rem;
+    }
+    #hero :global(.panorama) {
+      height: min(78%, 97vw);
+      mask-image: linear-gradient(black 75%, transparent);
+    }
+    #hero::after {
+      background: linear-gradient(
+        rgba(3, 6, 9, 0.85),
+        transparent 22%,
+        transparent 48%,
+        #05080a 78%
+      );
+    }
+  }
+  @media (max-width: 440px) {
+    .caption {
+      gap: 0.45rem;
+      font-size: 0.71rem;
+    }
+    a {
+      padding: 0.75rem 0.9rem;
+    }
+    h1 {
+      font-size: 16vw;
+    }
+  }
+</style>

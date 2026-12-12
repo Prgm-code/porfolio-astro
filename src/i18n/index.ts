@@ -89,7 +89,7 @@ export function getData(lang: Lang): SiteData {
       name: SITE_NAME,
       role: d.hero.role,
       supportingText: d.hero.supportingText,
-      cta: { label: d.hero.ctaLabel, href: "#contacto" },
+      cta: { label: d.hero.ctaLabel, href: "#proyectos" },
     },
     location: LOCATION,
     stack: d.stack,

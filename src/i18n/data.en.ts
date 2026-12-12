@@ -7,12 +7,10 @@ import type { ProjectText, StackGroup } from "./types";
 
 export const en = {
   hero: {
-    role: "Full stack developer",
+    role: "Full-stack developer",
     supportingText:
-      "I build web applications and management platforms end to end: data model, interface, backend and deployment. This is a selection of my work for healthcare, mining, laboratories and underwater inspection.",
-    ctaLabel: "Get in touch",
-    whatsappHref:
-      "https://wa.me/56976990163?text=Hi%20Patricio,%20I%27d%20like%20to%20talk%20about%20a%20project",
+      "I design and build web applications in southern Chile. My work ranges from clinic scheduling to management software for sports clubs.",
+    ctaLabel: "View projects",
   },
 
   stack: [
